@@ -259,7 +259,9 @@ func _check_chapter1() -> void:
 	var index := StoryIndex.build(CH1)
 	_expect([index.chapters.size(), index.chapters[0].title], [1, "Breakout"], "one chapter: Breakout")
 	_expect([index.beat_paths.size(), index.of_kind(Outcome.Kind.FAIL).size(), index.of_kind(Outcome.Kind.ENDING).size()],
-			[4, 6, 2], "chapter 1: cell, open door, corridor and yard; 6 fails; 2 escape endings")
+			[4, 6, 2], "chapter 1: cell, open door, corridor and yard; 6 fails; 2 endings")
+	_expect(index.of_kind(Outcome.Kind.ENDING).map(func(e: StoryIndex.Entry) -> String: return e.title),
+			["Escape Allies", "Left Behind"], "the endings are about who you escaped with")
 	_expect(validator.explorer.unreachable.size(), 0, "every result is reachable")
 	_expect(validator.explorer.doomed.size(), 0, "no doomed spots yet")
 
@@ -277,10 +279,10 @@ func _check_chapter1() -> void:
 	_expect(_play(out + ["Door 3 (right)"], CH1), "beat:04_yard", "door 3: out to the yard")
 	var alone := out + ["Door 3 (right)"]
 	var together := ["Use the crowbar on the door", "Take them with you", "Door 3 (right)"]
-	_expect(_play(alone + ["Take the motorcycle"], CH1), "ending_motorcycle", "the motorcycle works alone...")
-	_expect(_play(together + ["Take the motorcycle"], CH1), "ending_motorcycle", "...and with your cellmate on the back")
+	_expect(_play(alone + ["Take the motorcycle"], CH1), "ending_left_behind", "riding off alone: Left Behind")
+	_expect(_play(together + ["Take the motorcycle"], CH1), "ending_allies", "riding off with your cellmate: Escape Allies")
 	_expect(_play(alone + ["Climb the fence"], CH1), "fail_climb", "climbing alone: stuck in the razor wire")
-	_expect(_play(together + ["Climb the fence"], CH1), "ending_climb", "climbing with your cellmate works")
+	_expect(_play(together + ["Climb the fence"], CH1), "ending_allies", "climbing over with your cellmate: Escape Allies too")
 	_expect(_play(alone + ["Slam into the fence as hard as you can"], CH1), "fail_slam", "slamming the fence never works")
 	_expect(_play(together + ["Slam into the fence as hard as you can"], CH1), "fail_slam", "...not even with an audience")
 	_reset_progress()

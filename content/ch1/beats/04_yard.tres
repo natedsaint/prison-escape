@@ -8,19 +8,19 @@
 [sub_resource type="Resource" id="Resource_a6lp5"]
 script = ExtResource("2_hsjeq")
 condition = "flag('cellmate') == 'with'"
-text = "You jump on, your cellmate grabs on behind you, and you smash straight through the fence and out onto the open road."
+text = "You jump on, your cellmate grabs on behind you, and you smash straight through the fence and out onto the open road. Two escaped prisoners, one motorcycle. Allies."
 anim = &"motorcycle"
 kind = 2
-result_id = &"ending_motorcycle"
-result_title = "Through the Fence"
+result_id = &"ending_allies"
+result_title = "Escape Allies"
 
 [sub_resource type="Resource" id="Resource_fa5u1"]
 script = ExtResource("2_hsjeq")
-text = "You jump on and smash straight through the fence and out onto the open road."
+text = "You jump on and smash straight through the fence and out onto the open road. Free. Somewhere behind you, your cellmate is still sitting on the floor of the cell."
 anim = &"motorcycle"
 kind = 2
-result_id = &"ending_motorcycle"
-result_title = "Through the Fence"
+result_id = &"ending_left_behind"
+result_title = "Left Behind"
 
 [sub_resource type="Resource" id="Resource_xb1e6"]
 script = ExtResource("1_kcxx3")
@@ -30,11 +30,11 @@ outcomes = Array[ExtResource("2_hsjeq")]([SubResource("Resource_a6lp5"), SubReso
 [sub_resource type="Resource" id="Resource_6stbw"]
 script = ExtResource("2_hsjeq")
 condition = "flag('cellmate') == 'with'"
-text = "Your cellmate boosts you up, you pull them up after you, and together you get over the razor wire and drop down outside. Free."
+text = "Your cellmate boosts you up, you pull them up after you, and together you get over the razor wire and drop down outside. Free, and not alone."
 anim = &"climb_fence"
 kind = 2
-result_id = &"ending_climb"
-result_title = "Over the Wire"
+result_id = &"ending_allies"
+result_title = "Escape Allies"
 
 [sub_resource type="Resource" id="Resource_tcxdp"]
 script = ExtResource("2_hsjeq")

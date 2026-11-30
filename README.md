@@ -203,14 +203,16 @@ cause it and a way to get there.
   - **The Yard** (`04_yard`): a fence topped with razor wire, a watchtower and
     a motorcycle with the keys in it. Everything happens at the fence section on
     the right (`FenceGate`).
-    - **Take the motorcycle**: ending, "Through the Fence". Works alone or with
-      your cellmate riding on the back. The text and the art match.
+    - **Take the motorcycle**: an escape, alone or with your cellmate riding on
+      the back. The text and the art match.
     - **Climb the fence**: alone it's a fail ("Stuck", in the razor wire); with
-      your cellmate it's an ending ("Over the Wire": they boost you, you pull
-      them up).
+      your cellmate it's an escape (they boost you, you pull them up).
     - **Slam into the fence as hard as you can**: fail, "Brute Force". Four
       slams, out cold, and the guards come. Your cellmate, if there, watches in
       disbelief.
+  - **Two endings, by who you escaped with:**
+    - **Escape Allies**: you got out with your cellmate (motorcycle or over the wire).
+    - **Left Behind**: you got out alone (motorcycle).
   - Both endings are final for now. They'll lead into chapter 2 once it exists
     (give each one a `next_beat`), carrying the `cellmate` flag.
 - **Demo** (`content/demo/beats/`): the 3-beat jailbreak. The engine tests use it,
