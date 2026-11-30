@@ -35,7 +35,7 @@ outcomes = Array[ExtResource("2_vp270")]([SubResource("Resource_dar6i")])
 script = ExtResource("2_vp270")
 text = "The lock gives with a satisfying clunk. The cell door swings open."
 anim = &"pry_door"
-next_beat = "res://content/ch1/beats/02_corridor.tres"
+next_beat = "res://content/ch1/beats/02_open_door.tres"
 
 [sub_resource type="Resource" id="Resource_8k3xd"]
 script = ExtResource("1_d5nsh")
@@ -45,7 +45,7 @@ outcomes = Array[ExtResource("2_vp270")]([SubResource("Resource_6ntx7")])
 [resource]
 script = ExtResource("4_x8cxh")
 title = "The Cell"
-text = "You're in prison for something you didn't do. Someone with your face did it. You've pried the cover off the air vent, and inside you found a crowbar."
+text = "You're in prison for something you didn't do. Someone with your face did it. You've pried the cover off the air vent, and inside you found a crowbar. Your cellmate watches from the floor."
 placeholder_color = Color(0.2, 0.2, 0.22, 1)
 scene = ExtResource("3_eu20d")
 choices = Array[ExtResource("1_d5nsh")]([SubResource("Resource_gj4f8"), SubResource("Resource_dutkh"), SubResource("Resource_8k3xd")])

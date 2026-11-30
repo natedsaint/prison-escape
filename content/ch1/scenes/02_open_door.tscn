@@ -1,0 +1,330 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/art/beat_stage.gd" id="1_74ry4"]
+[ext_resource type="Script" path="res://core/art/ink_shape.gd" id="2_jcuc7"]
+[ext_resource type="Script" path="res://core/art/stick_figure.gd" id="3_cvml4"]
+
+[node name="Stage" type="Node2D" unique_id=1066119318]
+script = ExtResource("1_74ry4")
+background = Color(0.89411765, 0.88235295, 0.85490197, 1)
+floor_color = Color(0.72156864, 0.69803923, 0.65882355, 1)
+
+[node name="Blocks" type="Node2D" parent="." unique_id=1393241405]
+
+[node name="Row0" type="Node2D" parent="Blocks" unique_id=128831282]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(0, 40, 1200, 40)
+line_color = Color(0.16470589, 0.14117648, 0.1254902, 0.18)
+width = 1.5
+
+[node name="Row1" type="Node2D" parent="Blocks" unique_id=998841642]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(0, 90, 1200, 90)
+line_color = Color(0.16470589, 0.14117648, 0.1254902, 0.18)
+width = 1.5
+
+[node name="Row2" type="Node2D" parent="Blocks" unique_id=590351603]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(0, 140, 1200, 140)
+line_color = Color(0.16470589, 0.14117648, 0.1254902, 0.18)
+width = 1.5
+
+[node name="Row3" type="Node2D" parent="Blocks" unique_id=690783651]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(0, 190, 1200, 190)
+line_color = Color(0.16470589, 0.14117648, 0.1254902, 0.18)
+width = 1.5
+
+[node name="Row4" type="Node2D" parent="Blocks" unique_id=1616467942]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(0, 240, 1200, 240)
+line_color = Color(0.16470589, 0.14117648, 0.1254902, 0.18)
+width = 1.5
+
+[node name="Row5" type="Node2D" parent="Blocks" unique_id=1178692741]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(0, 290, 1200, 290)
+line_color = Color(0.16470589, 0.14117648, 0.1254902, 0.18)
+width = 1.5
+
+[node name="Window" type="Node2D" parent="." unique_id=421326493]
+position = Vector2(230, 120)
+
+[node name="Sky" type="Node2D" parent="Window" unique_id=717131817]
+script = ExtResource("2_jcuc7")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(130, 100)
+fill_color = Color(0.7372549, 0.827451, 0.8784314, 1)
+
+[node name="Bars" type="Node2D" parent="Window" unique_id=1952588273]
+
+[node name="Bar-39" type="Node2D" parent="Window/Bars" unique_id=2103245776]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(-39, -50, -39, 50)
+line_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+width = 5.0
+
+[node name="Bar-13" type="Node2D" parent="Window/Bars" unique_id=1146834757]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(-13, -50, -13, 50)
+line_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+width = 5.0
+
+[node name="Bar13" type="Node2D" parent="Window/Bars" unique_id=406820804]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(13, -50, 13, 50)
+line_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+width = 5.0
+
+[node name="Bar39" type="Node2D" parent="Window/Bars" unique_id=499827233]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(39, -50, 39, 50)
+line_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+width = 5.0
+
+[node name="Bunk" type="Node2D" parent="." unique_id=1773839204]
+position = Vector2(170, 296)
+script = ExtResource("2_jcuc7")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(220, 26)
+fill_color = Color(0.5411765, 0.56078434, 0.5882353, 1)
+
+[node name="Mattress" type="Node2D" parent="." unique_id=343027845]
+position = Vector2(170, 278)
+script = ExtResource("2_jcuc7")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(210, 16)
+fill_color = Color(0.9137255, 0.8862745, 0.8117647, 1)
+width = 2.5
+
+[node name="BunkLegL" type="Node2D" parent="." unique_id=1263506827]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(75, 309, 75, 340)
+width = 5.0
+
+[node name="BunkLegR" type="Node2D" parent="." unique_id=1430162756]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(265, 309, 265, 340)
+width = 5.0
+
+[node name="Toilet" type="Node2D" parent="." unique_id=422751037]
+position = Vector2(860, 0)
+script = ExtResource("2_jcuc7")
+kind = 3
+points = PackedVector2Array(-28, 300, 28, 300, 22, 340, -22, 340)
+fill_color = Color(0.9529412, 0.94509804, 0.9254902, 1)
+
+[node name="Tank" type="Node2D" parent="." unique_id=587547197]
+position = Vector2(860, 280)
+script = ExtResource("2_jcuc7")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(44, 34)
+fill_color = Color(0.9529412, 0.94509804, 0.9254902, 1)
+width = 2.5
+
+[node name="Vent" type="Node2D" parent="." unique_id=1300689372]
+position = Vector2(600, 270)
+
+[node name="Hole" type="Node2D" parent="Vent" unique_id=1424775539]
+script = ExtResource("2_jcuc7")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(120, 76)
+fill_color = Color(0.18431373, 0.16862746, 0.15686275, 1)
+
+[node name="VentCover" type="Node2D" parent="." unique_id=628982340]
+position = Vector2(700, 312)
+rotation = 0.25
+
+[node name="Grille" type="Node2D" parent="VentCover" unique_id=1344520072]
+script = ExtResource("2_jcuc7")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(110, 60)
+fill_color = Color(0.70941174, 0.6917647, 0.66, 1)
+
+[node name="Slat0" type="Node2D" parent="VentCover" unique_id=424047246]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(-44, -18, 44, -18)
+width = 2.0
+
+[node name="Slat1" type="Node2D" parent="VentCover" unique_id=1307261931]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(-44, -6, 44, -6)
+width = 2.0
+
+[node name="Slat2" type="Node2D" parent="VentCover" unique_id=1141169795]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(-44, 6, 44, 6)
+width = 2.0
+
+[node name="Slat3" type="Node2D" parent="VentCover" unique_id=453351206]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(-44, 18, 44, 18)
+width = 2.0
+
+[node name="Door" type="Node2D" parent="." unique_id=288317711]
+position = Vector2(1150, 0)
+
+[node name="Doorway" type="Node2D" parent="Door" unique_id=136246308]
+position = Vector2(-60, 220)
+script = ExtResource("2_jcuc7")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(120, 240)
+fill_color = Color(0.22745098, 0.20784314, 0.19607843, 1)
+
+[node name="Panel" type="Node2D" parent="Door" unique_id=1956466326]
+scale = Vector2(0.18, 1)
+
+[node name="Frame" type="Node2D" parent="Door/Panel" unique_id=198250680]
+position = Vector2(-60, 220)
+script = ExtResource("2_jcuc7")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(120, 240)
+fill_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+
+[node name="Bar-100" type="Node2D" parent="Door/Panel" unique_id=896177253]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(-100, 110, -100, 330)
+line_color = Color(0.35941178, 0.37470588, 0.392549, 1)
+width = 5.0
+
+[node name="Bar-80" type="Node2D" parent="Door/Panel" unique_id=849514105]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(-80, 110, -80, 330)
+line_color = Color(0.35941178, 0.37470588, 0.392549, 1)
+width = 5.0
+
+[node name="Bar-60" type="Node2D" parent="Door/Panel" unique_id=1062628076]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(-60, 110, -60, 330)
+line_color = Color(0.35941178, 0.37470588, 0.392549, 1)
+width = 5.0
+
+[node name="Bar-40" type="Node2D" parent="Door/Panel" unique_id=41906061]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(-40, 110, -40, 330)
+line_color = Color(0.35941178, 0.37470588, 0.392549, 1)
+width = 5.0
+
+[node name="Bar-20" type="Node2D" parent="Door/Panel" unique_id=1927347739]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(-20, 110, -20, 330)
+line_color = Color(0.35941178, 0.37470588, 0.392549, 1)
+width = 5.0
+
+[node name="Lock" type="Node2D" parent="Door/Panel" unique_id=942510671]
+position = Vector2(-100, 220)
+script = ExtResource("2_jcuc7")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(26, 34)
+fill_color = Color(0.7882353, 0.6627451, 0.2901961, 1)
+width = 2.5
+
+[node name="Cellmate" type="Node2D" parent="." unique_id=493061794 groups=["cellmate", "watcher"]]
+position = Vector2(330, 340)
+script = ExtResource("3_cvml4")
+pose = 12
+face = 2
+lean = 12.0
+arm_l = 55.0
+elbow_l = 40.0
+arm_r = 105.0
+elbow_r = -10.0
+leg_l = 112.0
+knee_l = 50.0
+leg_r = 118.0
+knee_r = 56.0
+hair = 1
+jumpsuit_color = Color(0.8784314, 0.48235294, 0.22352941, 1)
+
+[node name="Player" type="Node2D" parent="." unique_id=888830435 groups=["player"]]
+position = Vector2(1000, 340)
+scale = Vector2(-1, 1)
+script = ExtResource("3_cvml4")
+pose = 9
+arm_r = 60.0
+elbow_r = 30.0
+hat = true
+hat_shape = 4
+hat_color = Color(0.8784314, 0.48235294, 0.22352941, 1)
+jumpsuit_color = Color(0.8784314, 0.48235294, 0.22352941, 1)
+
+[node name="HandR" type="Node2D" parent="Player" unique_id=673132699]
+
+[node name="Crowbar" type="Node2D" parent="Player/HandR" unique_id=497354281]
+rotation = -0.5
+
+[node name="Shaft" type="Node2D" parent="Player/HandR/Crowbar" unique_id=1202799839]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(0, -34, 0, 30)
+line_color = Color(0.70980394, 0.32156864, 0.2901961, 1)
+width = 6.0
+
+[node name="Hook" type="Node2D" parent="Player/HandR/Crowbar" unique_id=1845585741]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(0, 30, 6, 38, 14, 34)
+line_color = Color(0.70980394, 0.32156864, 0.2901961, 1)
+width = 6.0
+
+[node name="Claw" type="Node2D" parent="Player/HandR/Crowbar" unique_id=442447156]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(0, -34, -7, -40)
+line_color = Color(0.70980394, 0.32156864, 0.2901961, 1)
+width = 5.0
+
+[node name="Speech" type="Node2D" parent="." unique_id=1847410786 groups=["speech"]]
+position = Vector2(470, 175)
+
+[node name="Tail" type="Node2D" parent="Speech" unique_id=392074674]
+script = ExtResource("2_jcuc7")
+kind = 3
+points = PackedVector2Array(-110, 18, -60, 18, -128, 62)
+fill_color = Color(0.9843137, 0.9647059, 0.91764706, 1)
+
+[node name="Box" type="Node2D" parent="Speech" unique_id=1154240709]
+script = ExtResource("2_jcuc7")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(320, 64)
+fill_color = Color(0.9843137, 0.9647059, 0.91764706, 1)
+
+[node name="Join" type="Node2D" parent="Speech" unique_id=1762307239]
+script = ExtResource("2_jcuc7")
+kind = 0
+points = PackedVector2Array(-106, 30, -64, 30)
+line_color = Color(0.9843137, 0.9647059, 0.91764706, 1)
+width = 6.0
+boil = false
+
+[node name="Line" type="Label" parent="Speech" unique_id=1369371710]
+offset_left = -155.0
+offset_top = -20.0
+offset_right = 155.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.16470589, 0.14117648, 0.1254902, 1)
+text = "Hey, take me with you!"
+horizontal_alignment = 1
+vertical_alignment = 1

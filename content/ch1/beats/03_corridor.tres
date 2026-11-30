@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="Beat" format=3]
+
+[ext_resource type="Script" path="res://core/choice.gd" id="1_xo0ep"]
+[ext_resource type="Script" path="res://core/outcome.gd" id="2_xv547"]
+[ext_resource type="PackedScene" path="res://content/ch1/scenes/03_corridor.tscn" id="3_ja800"]
+[ext_resource type="Script" path="res://core/beat.gd" id="4_rgws5"]
+
+[sub_resource type="Resource" id="Resource_7c6uo"]
+script = ExtResource("2_xv547")
+text = "Door 1 is a storage bay. Behind the mops there's a vent, and the vent drops you straight down a chute into the laundry. Into a basket. In front of three guards folding towels."
+anim = &"door_laundry"
+kind = 1
+result_id = &"fail_laundry"
+result_title = "Laundry Day"
+
+[sub_resource type="Resource" id="Resource_h4eup"]
+script = ExtResource("1_xo0ep")
+label = "Door 1 (left)"
+outcomes = Array[ExtResource("2_xv547")]([SubResource("Resource_7c6uo")])
+
+[sub_resource type="Resource" id="Resource_oqgmy"]
+script = ExtResource("2_xv547")
+text = "Door 2 is the warden's office. The warden looks up from their paperwork and pulls a gun. You're face down on the floor with your hands behind your back before anyone has to ask."
+anim = &"door_warden"
+kind = 1
+result_id = &"fail_warden"
+result_title = "The Warden"
+
+[sub_resource type="Resource" id="Resource_e5ulm"]
+script = ExtResource("1_xo0ep")
+label = "Door 2 (middle)"
+outcomes = Array[ExtResource("2_xv547")]([SubResource("Resource_oqgmy")])
+
+[sub_resource type="Resource" id="Resource_s7poy"]
+script = ExtResource("2_xv547")
+text = "Door 3 opens onto the yard. Daylight!"
+anim = &"door_yard"
+next_beat = "res://content/ch1/beats/04_yard.tres"
+
+[sub_resource type="Resource" id="Resource_clqh2"]
+script = ExtResource("1_xo0ep")
+label = "Door 3 (right)"
+outcomes = Array[ExtResource("2_xv547")]([SubResource("Resource_s7poy")])
+
+[resource]
+script = ExtResource("4_rgws5")
+title = "The Corridor"
+text = "You're out of your cell. Three doors line the corridor: 1 on the left, 2 in the middle, 3 on the right."
+text_if = {
+"flag('cellmate') == 'left'": "You're out, on your own. Three doors line the corridor: 1 on the left, 2 in the middle, 3 on the right.",
+"flag('cellmate') == 'with'": "You're out, and your cellmate pads along behind you. Three doors line the corridor: 1 on the left, 2 in the middle, 3 on the right."
+}
+placeholder_color = Color(0.2, 0.2, 0.22, 1)
+scene = ExtResource("3_ja800")
+choices = Array[ExtResource("1_xo0ep")]([SubResource("Resource_h4eup"), SubResource("Resource_e5ulm"), SubResource("Resource_clqh2")])

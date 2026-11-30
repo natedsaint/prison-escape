@@ -1,0 +1,366 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/art/beat_stage.gd" id="1_x426q"]
+[ext_resource type="Script" path="res://core/art/ink_shape.gd" id="2_d4wqr"]
+[ext_resource type="Script" path="res://core/art/stick_figure.gd" id="3_b15mt"]
+
+[node name="Stage" type="Node2D" unique_id=1826266839]
+script = ExtResource("1_x426q")
+background = Color(0.8117647, 0.8901961, 0.9254902, 1)
+floor_color = Color(0.7254902, 0.7882353, 0.56078434, 1)
+
+[node name="Sun" type="Node2D" parent="." unique_id=1911499773]
+position = Vector2(560, 60)
+script = ExtResource("2_d4wqr")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(70, 70)
+fill_color = Color(0.9490196, 0.75686276, 0.2901961, 1)
+
+[node name="BackFence" type="Node2D" parent="." unique_id=893024110]
+
+[node name="Post0" type="Node2D" parent="BackFence" unique_id=954074384]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(220, 300, 220, 190)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+
+[node name="Post1" type="Node2D" parent="BackFence" unique_id=330535160]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(290, 300, 290, 190)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+
+[node name="Post2" type="Node2D" parent="BackFence" unique_id=884867664]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(360, 300, 360, 190)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+
+[node name="Post3" type="Node2D" parent="BackFence" unique_id=489074462]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(430, 300, 430, 190)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+
+[node name="Post4" type="Node2D" parent="BackFence" unique_id=1950806654]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(500, 300, 500, 190)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+
+[node name="Post5" type="Node2D" parent="BackFence" unique_id=1850523482]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(570, 300, 570, 190)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+
+[node name="Post6" type="Node2D" parent="BackFence" unique_id=1851304414]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(640, 300, 640, 190)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+
+[node name="Post7" type="Node2D" parent="BackFence" unique_id=1495900320]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(710, 300, 710, 190)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+
+[node name="Post8" type="Node2D" parent="BackFence" unique_id=995172679]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(780, 300, 780, 190)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+
+[node name="Post9" type="Node2D" parent="BackFence" unique_id=1824461895]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(850, 300, 850, 190)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+
+[node name="Post10" type="Node2D" parent="BackFence" unique_id=930834634]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(920, 300, 920, 190)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+
+[node name="Post11" type="Node2D" parent="BackFence" unique_id=2092504883]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(990, 300, 990, 190)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+
+[node name="Wire210" type="Node2D" parent="BackFence" unique_id=1028803033]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(200, 210, 1020, 210)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+width = 1.5
+
+[node name="Wire240" type="Node2D" parent="BackFence" unique_id=1611938984]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(200, 240, 1020, 240)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+width = 1.5
+
+[node name="Wire270" type="Node2D" parent="BackFence" unique_id=1673654667]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(200, 270, 1020, 270)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+width = 1.5
+
+[node name="Razor" type="Node2D" parent="BackFence" unique_id=1559734760]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(200, 174, 214, 190, 228, 174, 242, 190, 256, 174, 270, 190, 284, 174, 298, 190, 312, 174, 326, 190, 340, 174, 354, 190, 368, 174, 382, 190, 396, 174, 410, 190, 424, 174, 438, 190, 452, 174, 466, 190, 480, 174, 494, 190, 508, 174, 522, 190, 536, 174, 550, 190, 564, 174, 578, 190, 592, 174, 606, 190, 620, 174, 634, 190, 648, 174, 662, 190, 676, 174, 690, 190, 704, 174, 718, 190, 732, 174, 746, 190, 760, 174, 774, 190, 788, 174, 802, 190, 816, 174, 830, 190, 844, 174, 858, 190, 872, 174, 886, 190, 900, 174, 914, 190, 928, 174, 942, 190, 956, 174, 970, 190, 984, 174, 998, 190, 1012, 174)
+width = 2.0
+
+[node name="Watchtower" type="Node2D" parent="." unique_id=376332985]
+position = Vector2(900, 0)
+
+[node name="LegL" type="Node2D" parent="Watchtower" unique_id=2118180548]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(-36, 300, -22, 120)
+width = 5.0
+
+[node name="LegR" type="Node2D" parent="Watchtower" unique_id=341416161]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(36, 300, 22, 120)
+width = 5.0
+
+[node name="Cabin" type="Node2D" parent="Watchtower" unique_id=1793063411]
+position = Vector2(0, 100)
+script = ExtResource("2_d4wqr")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(80, 54)
+fill_color = Color(0.5411765, 0.56078434, 0.5882353, 1)
+
+[node name="Roof" type="Node2D" parent="Watchtower" unique_id=843661415]
+script = ExtResource("2_d4wqr")
+kind = 3
+points = PackedVector2Array(-54, 75, 0, 45, 54, 75)
+fill_color = Color(0.41960785, 0.2901961, 0.2, 1)
+
+[node name="BuildingWall" type="Node2D" parent="." unique_id=1743758129]
+position = Vector2(70, 190)
+script = ExtResource("2_d4wqr")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(150, 310)
+fill_color = Color(0.7882353, 0.76862746, 0.73333335, 1)
+
+[node name="YardDoor" type="Node2D" parent="." unique_id=1684491996]
+position = Vector2(100, 255)
+script = ExtResource("2_d4wqr")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(70, 170)
+fill_color = Color(0.22745098, 0.20784314, 0.19607843, 1)
+
+[node name="FenceGate" type="Node2D" parent="." unique_id=1632942758]
+position = Vector2(1120, 340)
+
+[node name="Mesh" type="Node2D" parent="FenceGate" unique_id=1287754398]
+position = Vector2(0, -95)
+script = ExtResource("2_d4wqr")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(120, 190)
+fill_color = Color(0.5529412, 0.5764706, 0.6039216, 0.25)
+line_color = Color(0.38705882, 0.40352944, 0.4227451, 1)
+
+[node name="Diag0" type="Node2D" parent="FenceGate" unique_id=1686583513]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(-60, -190, -20, 0)
+line_color = Color(0.44235298, 0.46117648, 0.48313728, 1)
+width = 1.5
+
+[node name="Diag1" type="Node2D" parent="FenceGate" unique_id=720836878]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(-40, -190, 0, 0)
+line_color = Color(0.44235298, 0.46117648, 0.48313728, 1)
+width = 1.5
+
+[node name="Diag2" type="Node2D" parent="FenceGate" unique_id=500389397]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(-20, -190, 20, 0)
+line_color = Color(0.44235298, 0.46117648, 0.48313728, 1)
+width = 1.5
+
+[node name="Diag3" type="Node2D" parent="FenceGate" unique_id=974257747]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(0, -190, 40, 0)
+line_color = Color(0.44235298, 0.46117648, 0.48313728, 1)
+width = 1.5
+
+[node name="Diag4" type="Node2D" parent="FenceGate" unique_id=644068784]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(20, -190, 60, 0)
+line_color = Color(0.44235298, 0.46117648, 0.48313728, 1)
+width = 1.5
+
+[node name="Diag5" type="Node2D" parent="FenceGate" unique_id=1218915751]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(40, -190, 80, 0)
+line_color = Color(0.44235298, 0.46117648, 0.48313728, 1)
+width = 1.5
+
+[node name="Diag6" type="Node2D" parent="FenceGate" unique_id=1796503906]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(60, -190, 100, 0)
+line_color = Color(0.44235298, 0.46117648, 0.48313728, 1)
+width = 1.5
+
+[node name="PostL" type="Node2D" parent="FenceGate" unique_id=180398172]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(-62, 0, -62, -200)
+line_color = Color(0.33176473, 0.3458824, 0.36235297, 1)
+width = 6.0
+
+[node name="PostR" type="Node2D" parent="FenceGate" unique_id=430935268]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(62, 0, 62, -200)
+line_color = Color(0.33176473, 0.3458824, 0.36235297, 1)
+width = 6.0
+
+[node name="Razor" type="Node2D" parent="FenceGate" unique_id=1117899250]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(-70, -213, -56, -197, -42, -213, -28, -197, -14, -213, 0, -197, 14, -213, 28, -197, 42, -213, 56, -197, 70, -213)
+width = 2.0
+
+[node name="Motorcycle" type="Node2D" parent="." unique_id=2040944054]
+position = Vector2(700, 340)
+
+[node name="BackWheel" type="Node2D" parent="Motorcycle" unique_id=1752282061]
+position = Vector2(-45, -22)
+script = ExtResource("2_d4wqr")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(44, 44)
+fill_color = Color(0.22745098, 0.20784314, 0.19607843, 1)
+
+[node name="FrontWheel" type="Node2D" parent="Motorcycle" unique_id=620736016]
+position = Vector2(48, -22)
+script = ExtResource("2_d4wqr")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(44, 44)
+fill_color = Color(0.22745098, 0.20784314, 0.19607843, 1)
+
+[node name="HubB" type="Node2D" parent="Motorcycle" unique_id=2098975721]
+position = Vector2(-45, -22)
+script = ExtResource("2_d4wqr")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(12, 12)
+fill_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+width = 2.0
+
+[node name="HubF" type="Node2D" parent="Motorcycle" unique_id=1310354938]
+position = Vector2(48, -22)
+script = ExtResource("2_d4wqr")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(12, 12)
+fill_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+width = 2.0
+
+[node name="Body" type="Node2D" parent="Motorcycle" unique_id=674775655]
+script = ExtResource("2_d4wqr")
+kind = 3
+points = PackedVector2Array(-50, -40, 30, -40, 50, -26, -20, -24)
+fill_color = Color(0.78431374, 0.33333334, 0.23921569, 1)
+
+[node name="Seat" type="Node2D" parent="Motorcycle" unique_id=997724097]
+position = Vector2(-18, -50)
+script = ExtResource("2_d4wqr")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(60, 12)
+fill_color = Color(0.16470589, 0.14117648, 0.1254902, 1)
+
+[node name="Fork" type="Node2D" parent="Motorcycle" unique_id=485835929]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(48, -22, 34, -66)
+width = 5.0
+
+[node name="Bars" type="Node2D" parent="Motorcycle" unique_id=546039120]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(26, -70, 44, -64)
+width = 5.0
+
+[node name="Guard1" type="Node2D" parent="." unique_id=692013817 groups=["guard"]]
+visible = false
+position = Vector2(100, 340)
+script = ExtResource("3_b15mt")
+hat = true
+hat_shape = 5
+hat_color = Color(0.16862746, 0.22745098, 0.33333334, 1)
+jumpsuit_color = Color(0.16862746, 0.22745098, 0.33333334, 1)
+
+[node name="Guard2" type="Node2D" parent="." unique_id=632250389 groups=["guard"]]
+visible = false
+position = Vector2(70, 340)
+script = ExtResource("3_b15mt")
+hat = true
+hat_shape = 5
+hat_color = Color(0.16862746, 0.22745098, 0.33333334, 1)
+jumpsuit_color = Color(0.16862746, 0.22745098, 0.33333334, 1)
+
+[node name="Cellmate" type="Node2D" parent="." unique_id=89226988 groups=["cellmate", "watcher"]]
+position = Vector2(260, 340)
+script = ExtResource("3_b15mt")
+hair = 1
+jumpsuit_color = Color(0.8784314, 0.48235294, 0.22352941, 1)
+metadata/show_if = "flag('cellmate') == 'with'"
+
+[node name="Player" type="Node2D" parent="." unique_id=610495614 groups=["player"]]
+position = Vector2(380, 340)
+script = ExtResource("3_b15mt")
+pose = 9
+face = 1
+arm_r = 60.0
+elbow_r = 30.0
+hat = true
+hat_shape = 4
+hat_color = Color(0.8784314, 0.48235294, 0.22352941, 1)
+jumpsuit_color = Color(0.8784314, 0.48235294, 0.22352941, 1)
+
+[node name="HandR" type="Node2D" parent="Player" unique_id=1158875397]
+
+[node name="Crowbar" type="Node2D" parent="Player/HandR" unique_id=824424223]
+rotation = -0.5
+
+[node name="Shaft" type="Node2D" parent="Player/HandR/Crowbar" unique_id=1229976862]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(0, -34, 0, 30)
+line_color = Color(0.70980394, 0.32156864, 0.2901961, 1)
+width = 6.0
+
+[node name="Hook" type="Node2D" parent="Player/HandR/Crowbar" unique_id=779728728]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(0, 30, 6, 38, 14, 34)
+line_color = Color(0.70980394, 0.32156864, 0.2901961, 1)
+width = 6.0
+
+[node name="Claw" type="Node2D" parent="Player/HandR/Crowbar" unique_id=50265139]
+script = ExtResource("2_d4wqr")
+kind = 0
+points = PackedVector2Array(0, -34, -7, -40)
+line_color = Color(0.70980394, 0.32156864, 0.2901961, 1)
+width = 5.0

@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="Beat" format=3]
+
+[ext_resource type="Script" path="res://core/choice.gd" id="1_kcxx3"]
+[ext_resource type="Script" path="res://core/outcome.gd" id="2_hsjeq"]
+[ext_resource type="PackedScene" path="res://content/ch1/scenes/04_yard.tscn" id="3_03dbr"]
+[ext_resource type="Script" path="res://core/beat.gd" id="4_3tcsg"]
+
+[sub_resource type="Resource" id="Resource_a6lp5"]
+script = ExtResource("2_hsjeq")
+condition = "flag('cellmate') == 'with'"
+text = "You jump on, your cellmate grabs on behind you, and you smash straight through the fence and out onto the open road."
+anim = &"motorcycle"
+kind = 2
+result_id = &"ending_motorcycle"
+result_title = "Through the Fence"
+
+[sub_resource type="Resource" id="Resource_fa5u1"]
+script = ExtResource("2_hsjeq")
+text = "You jump on and smash straight through the fence and out onto the open road."
+anim = &"motorcycle"
+kind = 2
+result_id = &"ending_motorcycle"
+result_title = "Through the Fence"
+
+[sub_resource type="Resource" id="Resource_xb1e6"]
+script = ExtResource("1_kcxx3")
+label = "Take the motorcycle"
+outcomes = Array[ExtResource("2_hsjeq")]([SubResource("Resource_a6lp5"), SubResource("Resource_fa5u1")])
+
+[sub_resource type="Resource" id="Resource_6stbw"]
+script = ExtResource("2_hsjeq")
+condition = "flag('cellmate') == 'with'"
+text = "Your cellmate boosts you up, you pull them up after you, and together you get over the razor wire and drop down outside. Free."
+anim = &"climb_fence"
+kind = 2
+result_id = &"ending_climb"
+result_title = "Over the Wire"
+
+[sub_resource type="Resource" id="Resource_tcxdp"]
+script = ExtResource("2_hsjeq")
+text = "You get halfway up before the razor wire grabs your jumpsuit. You hang there until the guards come and help you down. Not gently."
+anim = &"climb_fence"
+kind = 1
+result_id = &"fail_climb"
+result_title = "Stuck"
+
+[sub_resource type="Resource" id="Resource_7rg82"]
+script = ExtResource("1_kcxx3")
+label = "Climb the fence"
+outcomes = Array[ExtResource("2_hsjeq")]([SubResource("Resource_6stbw"), SubResource("Resource_tcxdp")])
+
+[sub_resource type="Resource" id="Resource_cvasq"]
+script = ExtResource("2_hsjeq")
+condition = "flag('cellmate') == 'with'"
+text = "You run at the fence as hard as you can. And again. And again. And once more. Your cellmate watches all four in total disbelief. Then the guards come and scrape you off the ground."
+anim = &"slam_fence"
+kind = 1
+result_id = &"fail_slam"
+result_title = "Brute Force"
+
+[sub_resource type="Resource" id="Resource_h2jrt"]
+script = ExtResource("2_hsjeq")
+text = "You run at the fence as hard as you can. And again. And again. And once more. The fence wins. The guards come and scrape you off the ground."
+anim = &"slam_fence"
+kind = 1
+result_id = &"fail_slam"
+result_title = "Brute Force"
+
+[sub_resource type="Resource" id="Resource_ean6q"]
+script = ExtResource("1_kcxx3")
+label = "Slam into the fence as hard as you can"
+outcomes = Array[ExtResource("2_hsjeq")]([SubResource("Resource_cvasq"), SubResource("Resource_h2jrt")])
+
+[resource]
+script = ExtResource("4_3tcsg")
+title = "The Yard"
+text = "You're out in the yard. A fence topped with razor wire, a watchtower, and a motorcycle parked by the fence with the keys still in it."
+text_if = {
+"flag('cellmate') == 'with'": "You and your cellmate are out in the yard. A fence topped with razor wire, a watchtower, and a motorcycle parked by the fence with the keys still in it."
+}
+placeholder_color = Color(0.2, 0.2, 0.22, 1)
+scene = ExtResource("3_03dbr")
+choices = Array[ExtResource("1_kcxx3")]([SubResource("Resource_xb1e6"), SubResource("Resource_7rg82"), SubResource("Resource_ean6q")])

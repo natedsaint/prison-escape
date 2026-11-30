@@ -64,7 +64,7 @@ you are), and Play becomes **New game**.
 ### Customize
 **Customize** on the title screen lets the player pick their hat. The
 default is a prison-orange beanie; the shapes are pointy, wide brim, floppy, top
-hat or beanie, in any color, with a live preview. There are nine swatches, and **Custom…** opens a paper-card color picker
+hat, beanie or cap, in any color, with a live preview. There are nine swatches, and **Custom…** opens a paper-card color picker
 (`ui/color_modal.tscn`). It has no screen eyedropper, so macOS never asks for
 screen-recording permission.
 - **Where it's stored:** the `Appearance` autoload saves it to `user://settings.cfg`.
@@ -111,19 +111,25 @@ times a second). Everything is drawn in code, so no image files are needed yet.
 
 - **Building blocks** (`core/art/`, all visible in the editor):
   - `InkShape` for props (line, ellipse, rect, polygon)
-  - `StickFigure`: posable, with `pose` presets plus keyable angles, faces, hats,
-    beard, robe and `jumpsuit_color` (the player's prison orange)
+  - `StickFigure`: posable, with `pose` presets (including `SIT_FLOOR`) plus
+    keyable angles, faces, hats, `hair` (a bob cut, any `hair_color`), beard, robe
+    and `jumpsuit_color` (the player's prison orange)
   - `CatFigure`: a cat, left over from the wizard game, with `size_scale`, mood and more
   - `Ink` holds the palette.
 - **A beat's scene** has a `BeatStage` root (1200×400, drawn behind the text).
   Put the protagonist in the `player` group (reactions and Customize find them there).
+  Figures in the `watcher` group turn to face the player and react to outcomes.
 - **Props that depend on flags:** give any node a `show_if` metadata condition, e.g. `not has('fish')`.
   - The game re-checks these when you enter a beat, after each outcome's animation, and when you edit flags in the debug panel.
   - For example, an item can leave a shelf and appear in the player's hand once a flag is set.
   - Children of a `StickFigure` named `HandL` / `HandR` follow its hands.
 - **Animations:** `Outcome.anim` and `Beat.intro_anim` are looked up first on the
   scene's `AnimationPlayer`, then in BeatStage's built-in reactions. The prison
-  ones are `vent_lasers`, `window_drop` and `pry_door`, which act on scene nodes
+  ones are `vent_lasers`, `window_drop`, `pry_door`, `bring_cellmate` and
+  `leave_cellmate`, `door_laundry`, `door_warden`, `door_yard`, `motorcycle`,
+  `climb_fence` and `slam_fence` (guards in the `guard` group come out for the
+  last two), plus `speak`, which pops in every node in the `speech` group
+  (use it as a beat's `intro_anim`). The first three act on scene nodes
   named `Vent`, `Window` (with `Bars`) and `Door` (with a hinged `Panel`).
   General ones include `intro`, `walk_off`, `walk_off_alone`, `hop`, `flee`,
   `launch`, `squash`, `startle`, `sweat`, `burn`, `slip`, `cheer`, `busted` and
@@ -178,10 +184,35 @@ cause it and a way to get there.
     Use it on:
     - **the vent**: fail, "Laser Show" (the laser defense system burns you to ashes)
     - **the window**: fail, "Third Floor" (you squeeze out and hit the ground hard)
-    - **the door**: it opens onto the corridor
-  - **The Corridor** (`02_corridor`): **placeholder.** Its one choice leads to a
-    temporary "To Be Continued" ending so the story is playable end to end.
-    Replace it with the next set of choices.
+    - **the door**: it opens
+  - **Your cellmate** sits on the floor of the cell: dark blue bob cut, and
+    watches everything (`watcher` group: they turn to follow you
+    and react to what happens).
+  - Choosing the door pries it open; you stay in the cell.
+  - **The Open Door** (`02_open_door`): your cellmate speaks for the first time,
+    in a speech bubble: "Hey, take me with you!" Take them with you or leave them
+    behind; either way you go out through the doorway. Sets `cellmate` to `with`
+    or `left`.
+  - **The Corridor** (`03_corridor`): three numbered doors. Your cellmate is
+    there if you brought them, and the text changes to match.
+    - **Door 1 (left)**: fail, "Laundry Day". A storage bay, a vent, a chute into
+      the laundry, and guards. All heard from the corridor.
+    - **Door 2 (middle)**: fail, "The Warden". The warden pulls a gun and you drop
+      face down, hands behind your back.
+    - **Door 3 (right)**: out to the yard (your cellmate follows you through).
+  - **The Yard** (`04_yard`): a fence topped with razor wire, a watchtower and
+    a motorcycle with the keys in it. Everything happens at the fence section on
+    the right (`FenceGate`).
+    - **Take the motorcycle**: ending, "Through the Fence". Works alone or with
+      your cellmate riding on the back. The text and the art match.
+    - **Climb the fence**: alone it's a fail ("Stuck", in the razor wire); with
+      your cellmate it's an ending ("Over the Wire": they boost you, you pull
+      them up).
+    - **Slam into the fence as hard as you can**: fail, "Brute Force". Four
+      slams, out cold, and the guards come. Your cellmate, if there, watches in
+      disbelief.
+  - Both endings are final for now. They'll lead into chapter 2 once it exists
+    (give each one a `next_beat`), carrying the `cellmate` flag.
 - **Demo** (`content/demo/beats/`): the 3-beat jailbreak. The engine tests use it,
   so it stays small and stable.
 

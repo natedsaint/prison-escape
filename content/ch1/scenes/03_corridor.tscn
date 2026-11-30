@@ -1,0 +1,250 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/art/beat_stage.gd" id="1_g1wdq"]
+[ext_resource type="Script" path="res://core/art/ink_shape.gd" id="2_8x860"]
+[ext_resource type="Script" path="res://core/art/stick_figure.gd" id="3_ymly7"]
+
+[node name="Stage" type="Node2D" unique_id=463708650]
+script = ExtResource("1_g1wdq")
+background = Color(0.8627451, 0.85490197, 0.827451, 1)
+floor_color = Color(0.6627451, 0.6431373, 0.60784316, 1)
+
+[node name="Light" type="Node2D" parent="." unique_id=1400568899]
+position = Vector2(600, 30)
+script = ExtResource("2_8x860")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(160, 18)
+fill_color = Color(1, 0.95686275, 0.7607843, 1)
+width = 2.5
+
+[node name="Door1" type="Node2D" parent="." unique_id=1110520196]
+position = Vector2(355, 0)
+
+[node name="Doorway" type="Node2D" parent="Door1" unique_id=993523677]
+position = Vector2(-55, 235)
+script = ExtResource("2_8x860")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(110, 210)
+fill_color = Color(0.18431373, 0.16862746, 0.15686275, 1)
+
+[node name="Panel" type="Node2D" parent="Door1" unique_id=1763659787]
+
+[node name="Slab" type="Node2D" parent="Door1/Panel" unique_id=2040174664]
+position = Vector2(-55, 235)
+script = ExtResource("2_8x860")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(110, 210)
+fill_color = Color(0.6039216, 0.627451, 0.6509804, 1)
+
+[node name="Window" type="Node2D" parent="Door1/Panel" unique_id=1888629834]
+position = Vector2(-55, 185)
+script = ExtResource("2_8x860")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(46, 34)
+fill_color = Color(0.8117647, 0.84705883, 0.87058824, 1)
+width = 2.5
+
+[node name="Knob" type="Node2D" parent="Door1/Panel" unique_id=296790085]
+position = Vector2(-96, 245)
+script = ExtResource("2_8x860")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(12, 12)
+fill_color = Color(0.7882353, 0.6627451, 0.2901961, 1)
+
+[node name="Plate" type="Node2D" parent="Door1" unique_id=889585543]
+position = Vector2(-55, 105)
+
+[node name="Sign" type="Node2D" parent="Door1/Plate" unique_id=2124961303]
+script = ExtResource("2_8x860")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(44, 34)
+fill_color = Color(0.9843137, 0.9647059, 0.91764706, 1)
+width = 2.5
+
+[node name="Number" type="Label" parent="Door1/Plate" unique_id=38994612]
+offset_left = -22.0
+offset_top = -20.0
+offset_right = 22.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.16470589, 0.14117648, 0.1254902, 1)
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Door2" type="Node2D" parent="." unique_id=1388667191]
+position = Vector2(655, 0)
+
+[node name="Doorway" type="Node2D" parent="Door2" unique_id=1457353647]
+position = Vector2(-55, 235)
+script = ExtResource("2_8x860")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(110, 210)
+fill_color = Color(0.41960785, 0.2901961, 0.2, 1)
+
+[node name="Panel" type="Node2D" parent="Door2" unique_id=1477352100]
+
+[node name="Slab" type="Node2D" parent="Door2/Panel" unique_id=131565557]
+position = Vector2(-55, 235)
+script = ExtResource("2_8x860")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(110, 210)
+fill_color = Color(0.6039216, 0.627451, 0.6509804, 1)
+
+[node name="Window" type="Node2D" parent="Door2/Panel" unique_id=2069494797]
+position = Vector2(-55, 185)
+script = ExtResource("2_8x860")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(46, 34)
+fill_color = Color(0.8117647, 0.84705883, 0.87058824, 1)
+width = 2.5
+
+[node name="Knob" type="Node2D" parent="Door2/Panel" unique_id=526878129]
+position = Vector2(-96, 245)
+script = ExtResource("2_8x860")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(12, 12)
+fill_color = Color(0.7882353, 0.6627451, 0.2901961, 1)
+
+[node name="Plate" type="Node2D" parent="Door2" unique_id=1043849821]
+position = Vector2(-55, 105)
+
+[node name="Sign" type="Node2D" parent="Door2/Plate" unique_id=1359081232]
+script = ExtResource("2_8x860")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(44, 34)
+fill_color = Color(0.9843137, 0.9647059, 0.91764706, 1)
+width = 2.5
+
+[node name="Number" type="Label" parent="Door2/Plate" unique_id=1403565034]
+offset_left = -22.0
+offset_top = -20.0
+offset_right = 22.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.16470589, 0.14117648, 0.1254902, 1)
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Warden" type="Node2D" parent="Door2" unique_id=122563205]
+visible = false
+position = Vector2(-55, 340)
+scale = Vector2(-1, 1)
+script = ExtResource("3_ymly7")
+hat = true
+hat_shape = 3
+hat_color = Color(0.16862746, 0.22745098, 0.33333334, 1)
+jumpsuit_color = Color(0.16862746, 0.22745098, 0.33333334, 1)
+
+[node name="HandR" type="Node2D" parent="Door2/Warden" unique_id=2021327410]
+
+[node name="Gun" type="Node2D" parent="Door2/Warden/HandR" unique_id=19566716]
+script = ExtResource("2_8x860")
+kind = 3
+points = PackedVector2Array(-2, -4, 22, -4, 22, 3, 6, 3, 4, 12, -3, 12)
+fill_color = Color(0.16470589, 0.14117648, 0.1254902, 1)
+width = 2.0
+
+[node name="Door3" type="Node2D" parent="." unique_id=1953498011]
+position = Vector2(955, 0)
+
+[node name="Doorway" type="Node2D" parent="Door3" unique_id=840216489]
+position = Vector2(-55, 235)
+script = ExtResource("2_8x860")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(110, 210)
+fill_color = Color(0.8117647, 0.9019608, 0.76862746, 1)
+
+[node name="Panel" type="Node2D" parent="Door3" unique_id=374051317]
+
+[node name="Slab" type="Node2D" parent="Door3/Panel" unique_id=1297892220]
+position = Vector2(-55, 235)
+script = ExtResource("2_8x860")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(110, 210)
+fill_color = Color(0.6039216, 0.627451, 0.6509804, 1)
+
+[node name="Window" type="Node2D" parent="Door3/Panel" unique_id=72683527]
+position = Vector2(-55, 185)
+script = ExtResource("2_8x860")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(46, 34)
+fill_color = Color(0.8117647, 0.84705883, 0.87058824, 1)
+width = 2.5
+
+[node name="Knob" type="Node2D" parent="Door3/Panel" unique_id=944850709]
+position = Vector2(-96, 245)
+script = ExtResource("2_8x860")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(12, 12)
+fill_color = Color(0.7882353, 0.6627451, 0.2901961, 1)
+
+[node name="Plate" type="Node2D" parent="Door3" unique_id=1560124847]
+position = Vector2(-55, 105)
+
+[node name="Sign" type="Node2D" parent="Door3/Plate" unique_id=808513869]
+script = ExtResource("2_8x860")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(44, 34)
+fill_color = Color(0.9843137, 0.9647059, 0.91764706, 1)
+width = 2.5
+
+[node name="Number" type="Label" parent="Door3/Plate" unique_id=1907214301]
+offset_left = -22.0
+offset_top = -20.0
+offset_right = 22.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.16470589, 0.14117648, 0.1254902, 1)
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cellmate" type="Node2D" parent="." unique_id=1125148297 groups=["cellmate", "watcher"]]
+position = Vector2(110, 340)
+script = ExtResource("3_ymly7")
+hair = 1
+jumpsuit_color = Color(0.8784314, 0.48235294, 0.22352941, 1)
+metadata/show_if = "flag('cellmate') == 'with'"
+
+[node name="Player" type="Node2D" parent="." unique_id=595745023 groups=["player"]]
+position = Vector2(200, 340)
+script = ExtResource("3_ymly7")
+pose = 9
+face = 2
+arm_r = 60.0
+elbow_r = 30.0
+hat = true
+hat_shape = 4
+hat_color = Color(0.8784314, 0.48235294, 0.22352941, 1)
+jumpsuit_color = Color(0.8784314, 0.48235294, 0.22352941, 1)
+
+[node name="HandR" type="Node2D" parent="Player" unique_id=7989751]
+
+[node name="Crowbar" type="Node2D" parent="Player/HandR" unique_id=1797414286]
+rotation = -0.5
+
+[node name="Shaft" type="Node2D" parent="Player/HandR/Crowbar" unique_id=1861168461]
+script = ExtResource("2_8x860")
+kind = 0
+points = PackedVector2Array(0, -34, 0, 30)
+line_color = Color(0.70980394, 0.32156864, 0.2901961, 1)
+width = 6.0
+
+[node name="Hook" type="Node2D" parent="Player/HandR/Crowbar" unique_id=2011226105]
+script = ExtResource("2_8x860")
+kind = 0
+points = PackedVector2Array(0, 30, 6, 38, 14, 34)
+line_color = Color(0.70980394, 0.32156864, 0.2901961, 1)
+width = 6.0
+
+[node name="Claw" type="Node2D" parent="Player/HandR/Crowbar" unique_id=1331064428]
+script = ExtResource("2_8x860")
+kind = 0
+points = PackedVector2Array(0, -34, -7, -40)
+line_color = Color(0.70980394, 0.32156864, 0.2901961, 1)
+width = 5.0

@@ -7,7 +7,8 @@ extends Node
 ## content changes. Chapter 1 gets its own checks below.
 const START := "res://content/demo/beats/01_cell.tres"
 const CH1 := "res://content/ch1/beats/01_cell.tres"
-const CORRIDOR := "res://content/ch1/beats/02_corridor.tres"
+const CORRIDOR := "res://content/ch1/beats/03_corridor.tres"
+const YARD := "res://content/ch1/beats/04_yard.tres"
 const DIRECTOR := "res://core/director.tscn"
 const TITLE := "res://ui/title_screen.tscn"
 
@@ -109,8 +110,8 @@ func _check_continue() -> void:
 			["corridor", true, 2, "Take the spoon"], "Continue resumes at the beat with flags and Go back history")
 
 	# Finishing the story clears the save.
-	director.start_chapter(CORRIDOR, {})
-	(director.get_node("%ChoiceMenu").get_child(0) as Button).pressed.emit()  # Keep going
+	director.start_chapter(YARD, {})
+	(director.get_node("%ChoiceMenu").get_child(0) as Button).pressed.emit()  # Take the motorcycle
 	await get_tree().process_frame
 	_expect(GameState.has_saved_run(), false, "reaching a final ending clears the saved run")
 	director.queue_free()
@@ -258,15 +259,30 @@ func _check_chapter1() -> void:
 	var index := StoryIndex.build(CH1)
 	_expect([index.chapters.size(), index.chapters[0].title], [1, "Breakout"], "one chapter: Breakout")
 	_expect([index.beat_paths.size(), index.of_kind(Outcome.Kind.FAIL).size(), index.of_kind(Outcome.Kind.ENDING).size()],
-			[2, 2, 1], "chapter 1 so far: the cell and the corridor, 2 fails, 1 placeholder ending")
+			[4, 6, 2], "chapter 1: cell, open door, corridor and yard; 6 fails; 2 escape endings")
 	_expect(validator.explorer.unreachable.size(), 0, "every result is reachable")
 	_expect(validator.explorer.doomed.size(), 0, "no doomed spots yet")
 
 	_reset_progress()
 	_expect(_play(["Use the crowbar on the vent"], CH1), "fail_vent", "the vent has a laser defense system")
 	_expect(_play(["Use the crowbar on the window"], CH1), "fail_window", "the window is on the third floor")
-	_expect(_play(["Use the crowbar on the door"], CH1), "beat:02_corridor", "the door opens onto the corridor")
-	_expect(_play(["Use the crowbar on the door", "Keep going"], CH1), "ending_placeholder", "the corridor is a placeholder for now")
+	_expect(_play(["Use the crowbar on the door"], CH1), "beat:02_open_door", "the door opens")
+	_expect(_play(["Use the crowbar on the door", "Take them with you"], CH1), "beat:03_corridor", "taking your cellmate leads on")
+	_expect(GameState.flag("cellmate"), "with", "...and remembers they came")
+	_expect(_play(["Use the crowbar on the door", "Leave them behind"], CH1), "beat:03_corridor", "leaving them leads on too")
+	_expect(GameState.flag("cellmate"), "left", "...and remembers you left them")
+	var out := ["Use the crowbar on the door", "Leave them behind"]
+	_expect(_play(out + ["Door 1 (left)"], CH1), "fail_laundry", "door 1: storage bay, vent, laundry, guards")
+	_expect(_play(out + ["Door 2 (middle)"], CH1), "fail_warden", "door 2: the warden's office")
+	_expect(_play(out + ["Door 3 (right)"], CH1), "beat:04_yard", "door 3: out to the yard")
+	var alone := out + ["Door 3 (right)"]
+	var together := ["Use the crowbar on the door", "Take them with you", "Door 3 (right)"]
+	_expect(_play(alone + ["Take the motorcycle"], CH1), "ending_motorcycle", "the motorcycle works alone...")
+	_expect(_play(together + ["Take the motorcycle"], CH1), "ending_motorcycle", "...and with your cellmate on the back")
+	_expect(_play(alone + ["Climb the fence"], CH1), "fail_climb", "climbing alone: stuck in the razor wire")
+	_expect(_play(together + ["Climb the fence"], CH1), "ending_climb", "climbing with your cellmate works")
+	_expect(_play(alone + ["Slam into the fence as hard as you can"], CH1), "fail_slam", "slamming the fence never works")
+	_expect(_play(together + ["Slam into the fence as hard as you can"], CH1), "fail_slam", "...not even with an audience")
 	_reset_progress()
 
 
@@ -276,22 +292,22 @@ func _check_title_and_gallery() -> void:
 	var title: Control = (load(TITLE) as PackedScene).instantiate()
 	add_child(title)
 	await get_tree().process_frame
-	_expect((title.get_node("%ProgressLabel") as Label).text, "Found 1 / 3", "title shows found count")
+	_expect((title.get_node("%ProgressLabel") as Label).text, "Found 1 / 8", "title shows found count")
 	_expect((title.get_node("%ChaptersButton") as Button).visible, false, "no Chapters button with a single chapter")
 	(title.get_node("%CollectionButton") as Button).pressed.emit()
 	await get_tree().process_frame
 	var gallery: Gallery = title.get_node("%Gallery")
 	var fails := gallery.find_child("FailsGrid_ch1", true, false) as GridContainer
-	_expect(fails.get_child_count(), 2, "gallery shows 2 fail cards")
+	_expect(fails.get_child_count(), 6, "gallery shows 6 fail cards")
 	var hidden := 0
 	for card in fails.get_children():
 		if (card.find_child("Title", true, false) as Label).text == "???":
 			hidden += 1
-	_expect(hidden, 1, "the unfound fail shows ???")
+	_expect(hidden, 5, "unfound fails show ???")
 	(gallery.get_node("%CloseButton") as Button).pressed.emit()
 	_expect(gallery.visible, false, "Back closes the gallery")
 	(title.get_node("%ResetConfirm") as ConfirmationDialog).confirmed.emit()
-	_expect((title.get_node("%ProgressLabel") as Label).text, "Found 0 / 3", "title count updates after reset")
+	_expect((title.get_node("%ProgressLabel") as Label).text, "Found 0 / 8", "title count updates after reset")
 	title.queue_free()
 
 
@@ -300,7 +316,41 @@ func _check_art() -> void:
 	_expect([cell.get_node_or_null("Vent") != null, cell.get_node_or_null("Window/Bars") != null,
 			cell.get_node_or_null("Door/Panel") != null], [true, true, true], "the cell has a vent, a barred window and a door")
 	_expect(cell.get_node_or_null("Player/HandR/Crowbar") != null, true, "the player holds the crowbar")
-	for anim in [&"vent_lasers", &"window_drop", &"pry_door"]:
+	var mate := cell.get_node("Cellmate") as StickFigure
+	_expect([mate.hair, mate.pose, mate.is_in_group(&"watcher"), mate.is_in_group(&"player")],
+			[StickFigure.Hair.BOB, StickFigure.Pose.SIT_FLOOR, true, false], "the cellmate: bob cut, sitting on the floor, watching")
+	_expect(mate.hair_color, Color("26306b"), "with dark blue hair")
+	var open_door: BeatStage = (load("res://content/ch1/scenes/02_open_door.tscn") as PackedScene).instantiate()
+	var speech := open_door.get_node("Speech")
+	_expect([speech.is_in_group(&"speech"), (speech.get_node("Line") as Label).text], [true, "Hey, take me with you!"],
+			"the cellmate asks to come along")
+	_expect([(load("res://content/ch1/beats/02_open_door.tres") as Beat).intro_anim, open_door.has_anim(&"speak")],
+			[&"speak", true], "the bubble pops in as the beat opens")
+	open_door.free()
+	var hall: BeatStage = (load("res://content/ch1/scenes/03_corridor.tscn") as PackedScene).instantiate()
+	_expect([hall.get_node_or_null("Door1/Doorway") != null, hall.get_node_or_null("Door2/Warden") != null,
+			hall.get_node_or_null("Door3/Panel") != null], [true, true, true], "the corridor has doors 1, 2 (with the warden) and 3")
+	_expect((hall.get_node("Door2/Warden") as CanvasItem).visible, false, "the warden stays hidden until the door opens")
+	for anim in [&"door_laundry", &"door_warden", &"door_yard"]:
+		_expect(hall.has_anim(anim), true, "corridor can play %s" % anim)
+	var yard: BeatStage = (load("res://content/ch1/scenes/04_yard.tscn") as PackedScene).instantiate()
+	_expect([yard.get_node_or_null("Motorcycle") != null, yard.get_node_or_null("FenceGate") != null,
+			yard.get_tree() == null], [true, true, true], "the yard has a motorcycle and a fence to get past")
+	var guards := yard.get_children().filter(func(n: Node) -> bool: return n.is_in_group(&"guard"))
+	_expect(guards.map(func(g: StickFigure) -> Array: return [g.visible, g.hat_shape]),
+			[[false, StickFigure.HatShape.CAP], [false, StickFigure.HatShape.CAP]], "two guards in caps wait out of sight")
+	for anim in [&"motorcycle", &"climb_fence", &"slam_fence"]:
+		_expect(yard.has_anim(anim), true, "yard can play %s" % anim)
+	yard.free()
+	var follower := hall.get_node("Cellmate") as CanvasItem
+	GameState.begin_chapter(CH1, {"cellmate": "with"})
+	hall.apply_flags(GameState)
+	_expect(follower.visible, true, "a cellmate you took is in the corridor with you")
+	GameState.begin_chapter(CH1, {"cellmate": "left"})
+	hall.apply_flags(GameState)
+	_expect(follower.visible, false, "one you left isn't")
+	hall.free()
+	for anim in [&"vent_lasers", &"window_drop", &"pry_door", &"bring_cellmate", &"leave_cellmate"]:
 		_expect(cell.has_anim(anim), true, "cell can play %s" % anim)
 	_expect(StoryValidator._scene_has_anim(cell, &"no_such_anim"), false, "unknown animation is reported missing")
 	cell.free()
@@ -325,12 +375,25 @@ func _check_director_art() -> void:
 	(menu.get_child(2) as Button).pressed.emit()  # door
 	(menu.get_child(0) as Button).pressed.emit()  # Continue
 	await get_tree().process_frame
-	_expect(GameState.current_beat.get_id(), "02_corridor", "the door leads to the corridor")
-	(menu.get_child(0) as Button).pressed.emit()  # Keep going
+	_expect([GameState.current_beat.get_id(), _labels(menu)], ["02_open_door", ["Take them with you", "Leave them behind"]],
+			"once the door is open: take your cellmate or leave them")
+	(menu.get_child(0) as Button).pressed.emit()  # Take them with you
+	(menu.get_child(0) as Button).pressed.emit()  # Continue
 	await get_tree().process_frame
+	_expect([GameState.current_beat.get_id(), _labels(menu)], ["03_corridor", ["Door 1 (left)", "Door 2 (middle)", "Door 3 (right)"]],
+			"then the corridor, with three doors")
+	(menu.get_child(2) as Button).pressed.emit()  # Door 3
+	(menu.get_child(0) as Button).pressed.emit()  # Continue
+	await get_tree().process_frame
+	_expect(GameState.current_beat.get_id(), "04_yard", "door 3 leads to the yard")
+	_expect(_labels(menu), ["Take the motorcycle", "Climb the fence", "Slam into the fence as hard as you can"],
+			"the yard: motorcycle, climb, or slam")
+	(menu.get_child(0) as Button).pressed.emit()  # Take the motorcycle
+	await get_tree().process_frame
+	_expect((director.get_node("%ResultScreen").get_node("%KindLabel") as Label).text, "ENDING", "the motorcycle is an escape")
 	(director.get_node("%ResultScreen").get_node("%GoBackButton") as Button).pressed.emit()
 	var rewind: RewindMenu = director.get_node("%RewindMenu")
-	_expect(rewind.get_node("%List").get_child_count(), 2, "Go back lists the cell and the corridor")
+	_expect(rewind.get_node("%List").get_child_count(), 4, "Go back lists the cell, the open door, the corridor and the yard")
 	director.rewind_to(0)
 	await get_tree().process_frame
 	_expect(GameState.current_beat.get_id(), "01_cell", "rewinding returns to the cell")

@@ -31,6 +31,26 @@ var _frame := -1
 func _process(_delta: float) -> void:
 	if Ink.boil_frame() != _frame:
 		queue_redraw()
+	if not Engine.is_editor_hint():
+		_follow_with_eyes()
+
+
+## Figures in the "watcher" group turn to face the player wherever they go.
+func _follow_with_eyes() -> void:
+	var p := actor(&"player")
+	if p == null:
+		return
+	for node in get_tree().get_nodes_in_group(&"watcher"):
+		var w := node as Node2D
+		if w and is_ancestor_of(w) and w.is_visible_in_tree() and absf(p.position.x - w.position.x) > 12.0:
+			w.scale.x = absf(w.scale.x) * signf(p.position.x - w.position.x)
+
+
+## Sets the face on every watcher (they react to what they just saw).
+func _watch(face: StickFigure.Face) -> void:
+	for node in get_tree().get_nodes_in_group(&"watcher"):
+		if node is StickFigure and is_ancestor_of(node):
+			(node as StickFigure).face = face
 
 
 func _draw() -> void:
@@ -924,6 +944,7 @@ func _r_vent_lasers() -> void:
 		crumble.tween_property(beam, "modulate:a", 0.0, 0.3).set_delay(0.2)
 	await crumble.finished
 	a.hide()
+	_watch(StickFigure.Face.SHOCKED)
 	Fx.sound(&"poof", -6.0, 0.7)
 	await _wait(0.5)
 
@@ -945,24 +966,75 @@ func _r_window_drop() -> void:
 	Fx.sound(&"boing", -6.0, 1.2)
 	var climb := _tween()
 	climb.tween_property(a, "position", window.position + Vector2(0, 50), 0.3).set_trans(Tween.TRANS_QUAD)
-	climb.tween_callback(func() -> void: _props(a, {"pose": StickFigure.Pose.PANIC, "face": StickFigure.Face.SHOCKED}))
 	await climb.finished
-	_pop_text("...third floor?", window.position + Vector2(40, -70), Ink.RED, 28)
+	# Squeeze out through the window: smaller and fainter as they go.
+	_props(a, {"lean": 40.0})
+	var out := _tween().set_parallel()
+	out.tween_property(a, "scale", a.scale * 0.3, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	out.tween_property(a, "position", window.position + Vector2(0, 20), 0.45)
+	out.tween_property(a, "modulate:a", 0.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await out.finished
+	a.hide()
+	await _wait(0.3)
+	# Everything after this happens outside, out of sight.
+	_pop_text("...third floor?", window.position + Vector2(0, -70), Ink.RED, 28)
+	await _wait(0.6)
+	Fx.sound(&"whoosh", 0.0, 0.6)
 	await _wait(0.5)
-	Fx.sound(&"whoosh")
-	var fall := _tween().set_parallel()
-	fall.tween_property(a, "position:y", SIZE.y + 220.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	fall.tween_property(a, "rotation", PI * 0.8, 0.45)
-	await fall.finished
-	await _wait(0.25)
 	Fx.sound(&"thud")
 	Fx.sound(&"crash", -8.0)
 	_shake()
-	_pop_text("OOF", Vector2(window.position.x, SIZE.y - 50), Ink.RED, 56)
+	_pop_text("OOF", window.position + Vector2(0, 100), Ink.RED, 56)
+	_watch(StickFigure.Face.SHOCKED)
 	await _wait(0.6)
 
 
-## Pries the cell door open and walks out through it.
+## Walks into a door's doorway and fades into it. `door_name` is a node with a
+## "Doorway" child (its position is the opening's center) and optionally a
+## hinged "Panel". Without that door, walks off the right edge instead.
+func _exit_through_door(fig: Node2D, duration := 0.6, door_name := "Door") -> void:
+	var door := get_node_or_null(door_name) as Node2D
+	if fig == null:
+		return
+	if door == null:
+		await _walk(fig, SIZE.x + 80.0, duration)
+		return
+	var doorway := door.get_node_or_null("Doorway") as Node2D
+	var x := door.position.x + (doorway.position.x if doorway else -60.0)
+	await _walk(fig, x, duration)
+	var t := _tween().set_parallel()
+	t.tween_property(fig, "modulate", Color(0.25, 0.22, 0.2, 0.0), 0.4)
+	t.tween_property(fig, "scale", fig.scale * 0.92, 0.4)
+	await t.finished
+	fig.hide()
+
+
+## Swings a door's hinged "Panel" open.
+func _swing_open(door_name: String) -> void:
+	var door := get_node_or_null(door_name) as Node2D
+	var panel := door.get_node_or_null("Panel") as Node2D if door else null
+	if panel == null:
+		return
+	Fx.sound(&"thud", -8.0, 1.5)
+	var swing := _tween()
+	swing.tween_property(panel, "scale:x", 0.18, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await swing.finished
+
+
+## Walks up to a door (stopping just short of its doorway) and opens it.
+func _go_open(fig: Node2D, door_name: String, duration := 0.6) -> void:
+	var door := get_node_or_null(door_name) as Node2D
+	if fig == null or door == null:
+		return
+	var doorway := door.get_node_or_null("Doorway") as Node2D
+	var x := door.position.x + (doorway.position.x if doorway else -60.0)
+	await _walk(fig, x - 70.0 * signf(x - fig.position.x), duration)
+	_props(fig, {"pose": StickFigure.Pose.HOLD})
+	await _swing_open(door_name)
+
+
+## Pries the cell door open. The player stays in the cell; walking out is a
+## separate choice (see _exit_through_door).
 func _r_pry_door() -> void:
 	var a := actor(&"player")
 	var door := get_node_or_null("Door") as Node2D
@@ -976,10 +1048,278 @@ func _r_pry_door() -> void:
 		await _wait(0.25)
 	Fx.sound(&"thud", 0.0, 0.9)
 	_pop_text("CLUNK", door.position + Vector2(0, -150), Ink.INK, 36)
+	_watch(StickFigure.Face.SHOCKED)
 	_props(a, {"lean": 0.0, "face": StickFigure.Face.HAPPY})
 	var panel := door.get_node_or_null("Panel") as Node2D
 	if panel:
 		var swing := _tween()
 		swing.tween_property(panel, "scale:x", 0.18, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		await swing.finished
-	await _walk(a, SIZE.x + 80.0, 0.8)
+	_props(a, {"pose": StickFigure.Pose.CHEER})
+	await _wait(0.6)
+
+
+
+## The cellmate (group "cellmate") stands up and follows the player out.
+func _r_bring_cellmate() -> void:
+	var a := actor(&"player")
+	var c := actor(&"cellmate") as StickFigure
+	if c:
+		_props(a, {"pose": StickFigure.Pose.WAVE, "face": StickFigure.Face.HAPPY})
+		await _wait(0.4)
+		Fx.sound(&"boing", -8.0, 1.2)
+		c.pose = StickFigure.Pose.IDLE
+		c.face = StickFigure.Face.HAPPY
+		await _jump(c, 14, 0.25)
+		_exit_through_door(a, 0.5)
+		await _exit_through_door(c, 1.2)  # they follow you through
+	else:
+		await _exit_through_door(a, 0.5)
+
+
+## The player slips out alone; the cellmate stays put and watches them go.
+func _r_leave_cellmate() -> void:
+	var a := actor(&"player")
+	_watch(StickFigure.Face.WORRIED)
+	await _exit_through_door(a, 0.5)
+	var c := actor(&"cellmate") as StickFigure
+	if c:
+		_tween().tween_property(c, "head_tilt", -12.0, 0.4)
+	await _wait(0.5)
+
+
+
+## Speech bubbles (nodes in the "speech" group) pop in one after another, then
+## stay up. Use as a beat's intro_anim when someone talks as the beat opens.
+func _r_speak() -> void:
+	for node in get_tree().get_nodes_in_group(&"speech"):
+		var bubble := node as Node2D
+		if bubble == null or not is_ancestor_of(bubble) or not bubble.is_visible_in_tree():
+			continue
+		var full := bubble.scale
+		bubble.scale = Vector2.ZERO
+		await _wait(0.35)
+		Fx.sound(&"pop", -2.0, 1.3)
+		var t := _tween()
+		t.tween_property(bubble, "scale", full, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		await t.finished
+
+
+# --- The corridor's three doors ("Door1", "Door2", "Door3") ---------------------
+
+func _door_top(door_name: String) -> Vector2:
+	var door := get_node_or_null(door_name) as Node2D
+	if door == null:
+		return SIZE / 2
+	var doorway := door.get_node_or_null("Doorway") as Node2D
+	return door.position + (doorway.position if doorway else Vector2.ZERO) + Vector2(0, -150)
+
+
+## Door 1: a storage bay, a vent, a laundry chute... and guards. All heard, not seen.
+func _r_door_laundry() -> void:
+	var a := actor(&"player")
+	await _go_open(a, "Door1", 0.5)
+	await _exit_through_door(a, 0.3, "Door1")
+	var top := _door_top("Door1")
+	await _wait(0.4)
+	for i in 2:
+		Fx.sound(&"thud", -8.0, 1.6 + i * 0.2)
+		_pop_text("clank", top + Vector2(-30 + i * 60, 10 * i), Ink.INK, 26)
+		await _wait(0.4)
+	Fx.sound(&"whoosh", 0.0, 0.7)
+	_pop_text("whoooa", top + Vector2(0, -20), Ink.INK, 30)
+	await _wait(0.5)
+	Fx.sound(&"thud", -4.0, 0.8)
+	_pop_text("flump", top + Vector2(20, 20), Ink.INK, 30)
+	await _wait(0.5)
+	Fx.sound(&"thud")
+	_shake()
+	_pop_text("HEY! YOU!", top + Vector2(0, -30), Ink.RED, 44)
+	_watch(StickFigure.Face.SHOCKED)
+	await _wait(0.8)
+
+
+## Door 2: the warden, with a gun. You hit the floor, hands behind your back.
+func _r_door_warden() -> void:
+	var a := actor(&"player") as StickFigure
+	await _go_open(a, "Door2", 0.5)
+	var door := get_node_or_null("Door2") as Node2D
+	var warden := door.get_node_or_null("Warden") as StickFigure if door else null
+	if warden:
+		warden.show()
+		warden.pose = StickFigure.Pose.POINT
+		warden.face = StickFigure.Face.ANGRY
+	Fx.sound(&"thud")
+	_pop_text("FREEZE!", _door_top("Door2") + Vector2(0, -10), Ink.RED, 48)
+	_props(a, {"pose": StickFigure.Pose.PANIC, "face": StickFigure.Face.SHOCKED})
+	_watch(StickFigure.Face.SHOCKED)
+	await _wait(0.6)
+	if a == null:
+		return
+	# Face down on the floor, hands behind the back.
+	var drop := _tween().set_parallel()
+	drop.tween_property(a, "rotation", PI / 2 * signf(a.scale.x), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	drop.tween_property(a, "position:y", a.position.y - 6.0, 0.25)
+	await drop.finished
+	_props(a, {"lean": 0.0, "arm_l": -40.0, "elbow_l": -75.0, "arm_r": -50.0, "elbow_r": -65.0,
+			"leg_l": -4.0, "knee_l": 0.0, "leg_r": 4.0, "knee_r": 0.0, "face": StickFigure.Face.WORRIED})
+	Fx.sound(&"thud", -2.0, 0.8)
+	_shake()
+	await _wait(0.7)
+
+
+## Door 3: daylight. Out into the yard (with your cellmate, if they came).
+func _r_door_yard() -> void:
+	var a := actor(&"player")
+	await _go_open(a, "Door3", 0.6)
+	Fx.sound(&"new", -6.0)
+	_pop_text("daylight!", _door_top("Door3"), Ink.GOLD, 32)
+	_props(a, {"pose": StickFigure.Pose.CHEER, "face": StickFigure.Face.HAPPY})
+	await _wait(0.4)
+	var c := actor(&"cellmate")
+	if c:
+		_exit_through_door(a, 0.4, "Door3")
+		await _exit_through_door(c, 1.1, "Door3")
+	else:
+		await _exit_through_door(a, 0.4, "Door3")
+
+
+# --- The yard: "FenceGate" (right edge), "Motorcycle", hidden "Guard*" ----------
+
+func _fence() -> Node2D:
+	return get_node_or_null("FenceGate") as Node2D
+
+
+## Guards (group "guard", hidden in the scene) come out and walk to `to_x`.
+func _guards_come(to_x: float) -> void:
+	var i := 0
+	for node in get_tree().get_nodes_in_group(&"guard"):
+		var g := node as StickFigure
+		if g == null or not is_ancestor_of(g):
+			continue
+		g.show()
+		g.face = StickFigure.Face.ANGRY
+		_walk(g, to_x - 70.0 - i * 60.0, 1.0)
+		i += 1
+	if i > 0:
+		_pop_text("HEY!", Vector2(140, 150), Ink.RED, 40)
+		Fx.sound(&"thud", -4.0)
+	await _wait(1.1)
+
+
+## Hop on the motorcycle (cellmate on the back if they're here) and crash out.
+func _r_motorcycle() -> void:
+	var a := actor(&"player") as StickFigure
+	var bike := get_node_or_null("Motorcycle") as Node2D
+	if a == null or bike == null:
+		return
+	var c := actor(&"cellmate") as StickFigure
+	await _walk(a, bike.position.x + 10.0, 0.6)
+	if c:
+		_walk(c, bike.position.x - 30.0, 0.8)
+		await _wait(0.8)
+	# Mount up: riders become part of the bike so they move with it.
+	for rider: StickFigure in ([a, c] if c else [a]):
+		rider.reparent(bike)
+		rider.pose = StickFigure.Pose.SIT
+		rider.face = StickFigure.Face.HAPPY
+		rider.scale.x = absf(rider.scale.x)
+	a.position = Vector2(6, 2)  # hips on the seat (SIT puts hips 56px up)
+	if c:
+		c.position = Vector2(-30, 0)
+		c.arm_r = 80.0  # holding on
+	Fx.sound(&"zap", -6.0, 0.4)
+	_pop_text("VROOM", bike.position + Vector2(-40, -110), Ink.INK, 36)
+	await _wait(0.4)
+	var gate := _fence()
+	var stop := (gate.position.x - 60.0) if gate else SIZE.x + 300.0
+	var ride := _tween()
+	ride.tween_property(bike, "position:x", stop, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await ride.finished
+	if gate:
+		Fx.sound(&"crash")
+		_shake()
+		_poof(gate.position + Vector2(0, -80), 120)
+		_pop_text("CRASH", gate.position + Vector2(-20, -200), Ink.RED, 48)
+		var fall := _tween().set_parallel()
+		fall.tween_property(gate, "rotation", 1.3, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		fall.tween_property(gate, "position:x", gate.position.x + 80.0, 0.35)
+		var away := _tween()
+		away.tween_property(bike, "position:x", SIZE.x + 400.0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		await away.finished
+	await _wait(0.4)
+
+
+## Climb the fence. Alone, the razor wire wins; with your cellmate, it doesn't.
+func _r_climb_fence() -> void:
+	var a := actor(&"player") as StickFigure
+	var gate := _fence()
+	if a == null or gate == null:
+		return
+	var c := actor(&"cellmate") as StickFigure
+	var x := gate.position.x - 40.0
+	if c:
+		await _walk(c, x - 10.0, 0.7)
+		_props(c, {"pose": StickFigure.Pose.HOLD, "face": StickFigure.Face.WORRIED})  # cupped hands: a boost
+	await _walk(a, x, 0.5)
+	_props(a, {"pose": StickFigure.Pose.CHEER, "face": StickFigure.Face.WORRIED})
+	Fx.sound(&"boing", -6.0, 1.3)
+	var up := _tween()
+	up.tween_property(a, "position:y", gate.position.y - 110.0, 0.7).set_trans(Tween.TRANS_SINE)
+	await up.finished
+	if c == null:
+		# Alone: the razor wire grabs you and you're stuck up there.
+		_props(a, {"pose": StickFigure.Pose.PANIC, "face": StickFigure.Face.SHOCKED})
+		_pop_text("OW", a.position + Vector2(0, -150), Ink.RED, 40)
+		Fx.sound(&"thud", -4.0, 1.5)
+		for i in 3:
+			_tween().tween_property(a, "rotation", 0.12 if i % 2 == 0 else -0.12, 0.15)
+			await _wait(0.2)
+		_pop_text("stuck...", a.position + Vector2(40, -170), Ink.INK, 28)
+		await _guards_come(x)
+		return
+	# Over the top and down the other side, then pull your cellmate up after you.
+	var over := _tween()
+	over.tween_property(a, "position", Vector2(gate.position.x + 90.0, gate.position.y - 120.0), 0.4)
+	over.tween_property(a, "position:y", SIZE.y + 200.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await over.finished
+	_props(c, {"pose": StickFigure.Pose.CHEER, "face": StickFigure.Face.HAPPY})
+	Fx.sound(&"boing", -6.0, 1.5)
+	var after := _tween()
+	after.tween_property(c, "position:y", gate.position.y - 110.0, 0.6).set_trans(Tween.TRANS_SINE)
+	after.tween_property(c, "position", Vector2(gate.position.x + 90.0, gate.position.y - 120.0), 0.35)
+	after.tween_property(c, "position:y", SIZE.y + 200.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await after.finished
+	_pop_text("free!", gate.position + Vector2(-40, -220), Ink.GREEN, 40)
+	Fx.sound(&"new")
+	await _wait(0.6)
+
+
+## Run at the fence. Four times. Then lights out, and the guards come.
+func _r_slam_fence() -> void:
+	var a := actor(&"player") as StickFigure
+	var gate := _fence()
+	if a == null or gate == null:
+		return
+	_watch(StickFigure.Face.SHOCKED)  # disbelief, all four times
+	var hit := gate.position.x - 50.0
+	var start := hit - 260.0
+	var labels := ["CLANG", "CLANG!", "CLANG!!", "clang..."]
+	for i in 4:
+		await _walk(a, start, 0.35)
+		_props(a, {"face": StickFigure.Face.ANGRY if i < 2 else StickFigure.Face.DIZZY})
+		await _walk(a, hit, 0.3, true)
+		Fx.sound(&"thud", 0.0, 1.2 - i * 0.15)
+		Fx.sound(&"crash", -10.0, 1.4)
+		_shake()
+		_pop_text(labels[i], gate.position + Vector2(-40, -180), Ink.RED, 40 - i * 4)
+		var bounce := _tween()
+		bounce.tween_property(a, "position:x", hit - 40.0, 0.15)
+		await bounce.finished
+	# Out cold.
+	_props(a, {"face": StickFigure.Face.DIZZY, "pose": StickFigure.Pose.FLAT})
+	var fall := _tween()
+	fall.tween_property(a, "rotation", -PI / 2 * signf(a.scale.x), 0.4).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	await fall.finished
+	_pop_text("zzz", a.position + Vector2(-60, -40), Ink.INK, 30)
+	await _guards_come(a.position.x - 60.0)

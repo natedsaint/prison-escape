@@ -11,9 +11,10 @@ extends Node2D
 ## Child nodes named "HandL" / "HandR" are moved to the hands every frame, so
 ## props parented to them (a feather, a wand) are carried around.
 
-enum Pose { CUSTOM, IDLE, WAVE, POINT, CHEER, PANIC, SHRUG, WALK_A, WALK_B, HOLD, SIT, FLAT }
+enum Pose { CUSTOM, IDLE, WAVE, POINT, CHEER, PANIC, SHRUG, WALK_A, WALK_B, HOLD, SIT, FLAT, SIT_FLOOR }
 enum Face { NEUTRAL, HAPPY, WORRIED, SHOCKED, DIZZY, SLEEPY, ANGRY }
-enum HatShape { POINTY, WIDE_BRIM, FLOPPY, TOP_HAT, BEANIE }
+enum HatShape { POINTY, WIDE_BRIM, FLOPPY, TOP_HAT, BEANIE, CAP }
+enum Hair { NONE, BOB }
 
 const THIGH := 28.0
 const SHIN := 28.0
@@ -60,6 +61,11 @@ const HEAD_RADIUS := 16.0
 	set(v): hat_shape = v; queue_redraw()
 @export var hat_color := Color("6c5aa8"):
 	set(v): hat_color = v; queue_redraw()
+## Hairstyle, drawn around the head and as bangs over the forehead.
+@export var hair := Hair.NONE:
+	set(v): hair = v; queue_redraw()
+@export var hair_color := Color("26306b"):
+	set(v): hair_color = v; queue_redraw()
 @export var beard := false:
 	set(v): beard = v; queue_redraw()
 ## Draws a robe over the legs.
@@ -125,7 +131,9 @@ func _limb_dir(degrees: float) -> Vector2:
 
 func _joints() -> Dictionary:
 	var bob := sin(Time.get_ticks_msec() / 450.0) * 1.2 if breathe and pose != Pose.FLAT else 0.0
-	var hip := Vector2(0, -(THIGH + SHIN) + bob)
+	# Sitting on the floor puts the hips on the ground instead of on the legs.
+	var hip_height := 4.0 if pose == Pose.SIT_FLOOR else THIGH + SHIN
+	var hip := Vector2(0, -hip_height + bob)
 	# Torso points up, leaning forward with +lean.
 	var up := Vector2(sin(deg_to_rad(lean)), -cos(deg_to_rad(lean)))
 	var neck := hip + up * TORSO
@@ -180,8 +188,12 @@ func _draw() -> void:
 			var cuff: Vector2 = j.shoulder.lerp(elbow, 0.75)
 			Ink.line(self, PackedVector2Array([j.shoulder, cuff]), ink_color, w + 6.0, wob, rng)
 			Ink.line(self, PackedVector2Array([j.shoulder, cuff]), jumpsuit_color, w + 0.5, wob * 0.5, rng)
+	if hair == Hair.BOB:
+		_draw_hair_back(j.head, j.head_dir, w, wob, rng)
 	Ink.circle(self, j.head, HEAD_RADIUS, Ink.PAPER_LIGHT, ink_color, w, wob * 0.8, rng)
 	_draw_face(j.head, j.head_dir, rng)
+	if hair == Hair.BOB:
+		_draw_bangs(j.head, j.head_dir, w, wob, rng)
 	if beard:
 		var down: Vector2 = -j.head_dir
 		var side: Vector2 = j.head_dir.orthogonal()
@@ -192,6 +204,28 @@ func _draw() -> void:
 		var side: Vector2 = hd.orthogonal()
 		var base: Vector2 = j.head + hd * (HEAD_RADIUS * 0.55)
 		_draw_hat(base, hd, side, w * 0.8, wob, rng)
+
+
+## Bob cut, the part behind the head: rounds over the top and falls to the jaw.
+func _draw_hair_back(head: Vector2, up: Vector2, w: float, wob: float, rng: RandomNumberGenerator) -> void:
+	var side := up.orthogonal()
+	var r := HEAD_RADIUS
+	var pts := PackedVector2Array()
+	for uv: Vector2 in [Vector2(r + 4, -r * 0.65), Vector2(r + 5, 0), Vector2(r * 0.8, r * 0.85), Vector2(0, r + 5),
+			Vector2(-r * 0.8, r * 0.85), Vector2(-r - 5, 0), Vector2(-r - 4, -r * 0.65)]:
+		pts.append(head + side * uv.x + up * uv.y)
+	Ink.shape(self, pts, hair_color, ink_color, w * 0.8, wob, rng)
+
+
+## Bob cut bangs across the forehead, stopping just above the eyes.
+func _draw_bangs(head: Vector2, up: Vector2, w: float, wob: float, rng: RandomNumberGenerator) -> void:
+	var side := up.orthogonal()
+	var r := HEAD_RADIUS
+	var pts := PackedVector2Array()
+	for uv: Vector2 in [Vector2(-r * 0.98, r * 0.32), Vector2(r * 0.98, r * 0.32), Vector2(r * 0.72, r * 0.86),
+			Vector2(0, r + 1), Vector2(-r * 0.72, r * 0.86)]:
+		pts.append(head + side * uv.x + up * uv.y)
+	Ink.shape(self, pts, hair_color, ink_color, w * 0.7, wob * 0.6, rng)
 
 
 ## Hat in head space: `up` points out of the top of the head, `side` across it.
@@ -216,6 +250,16 @@ func _draw_hat(base: Vector2, up: Vector2, side: Vector2, w: float, wob: float,
 			draw_line(base + side * 13 + up * 10, base - side * 13 + up * 10, c.darkened(0.45), 4.0, true)
 			Ink.shape(self, PackedVector2Array([base + side * 24, base - side * 24,
 					base - side * 22 + up * 5, base + side * 22 + up * 5]), c, ink, w, wob, rng)
+		HatShape.CAP:
+			# Peaked cap: a low crown with a stiff visor over the face.
+			var crown := PackedVector2Array()
+			for i in 9:
+				var a := PI * i / 8.0
+				crown.append(base + side * cos(a) * 18 + up * (sin(a) * 13 - 1))
+			Ink.shape(self, crown, c, ink, w, wob, rng)
+			Ink.shape(self, PackedVector2Array([base - side * 6, base - side * 30 - up * 3,
+					base - side * 28 + up * 3, base - side * 4 + up * 4]), c.darkened(0.35), ink, w, wob, rng)
+			Ink.circle(self, base + up * 7 - side * 2, 3.5, Ink.GOLD, ink, w * 0.5, wob * 0.3, rng)
 		HatShape.BEANIE:
 			var dome := PackedVector2Array()
 			for i in 9:
@@ -285,6 +329,8 @@ func _apply_pose(p: Pose) -> void:
 		Pose.HOLD: a = [0, 0, -15, 10, 60, 30, -10, 0, 10, 0]
 		Pose.SIT: a = [-5, 0, 20, 30, 30, 30, 85, 90, 80, 90]
 		Pose.FLAT: a = [0, 0, -100, 0, 100, 0, -25, 0, 25, 0]
+		# Knees up, arms around them; the hips rest on the ground (see _joints).
+		Pose.SIT_FLOOR: a = [12, 0, 55, 40, 65, 35, 112, 50, 118, 56]
 		_: return
 	lean = a[0]; head_tilt = a[1]; arm_l = a[2]; elbow_l = a[3]; arm_r = a[4]
 	elbow_r = a[5]; leg_l = a[6]; knee_l = a[7]; leg_r = a[8]; knee_r = a[9]

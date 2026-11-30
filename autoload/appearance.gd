@@ -10,7 +10,7 @@ const DEFAULT_COLOR := Color("e07b39")  # prison orange
 ## Swatches offered on the Customize screen (a color picker covers the rest).
 const COLORS: Array[Color] = [Color("e07b39"), Color("6c5aa8"), Color("c8553d"), Color("4f8a55"), Color("4a6fa5"),
 		Color("e0a526"), Color("2a2420"), Color("f8f6f0")]
-const SHAPE_NAMES := ["Pointy", "Wide brim", "Floppy", "Top hat", "Beanie"]
+const SHAPE_NAMES := ["Pointy", "Wide brim", "Floppy", "Top hat", "Beanie", "Cap"]
 
 ## Set false in tests so changes don't touch the real settings file.
 var persist := true
