@@ -1,0 +1,237 @@
+[gd_scene load_steps=7 format=3 uid="uid://ddia6o0c7ysqs"]
+
+[ext_resource type="Script" uid="uid://b446cmc0spfl2" path="res://ui/title_screen.gd" id="1_title"]
+[ext_resource type="PackedScene" path="res://ui/gallery.tscn" id="2_gallery"]
+[ext_resource type="Script" uid="uid://de7dxa5xbq72p" path="res://core/art/stick_figure.gd" id="3_stick"]
+[ext_resource type="Script" uid="uid://c7emvcnu6uif4" path="res://core/art/cat_figure.gd" id="4_cat"]
+[ext_resource type="Script" uid="uid://b0k7ihnfiiiaq" path="res://core/art/ink_shape.gd" id="5_ink"]
+[ext_resource type="PackedScene" path="res://ui/chapter_menu.tscn" id="6_chapters"]
+[ext_resource type="PackedScene" path="res://ui/customize.tscn" id="7_customize"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.957, 0.925, 0.847, 1)
+
+[node name="Ground" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Line" type="Node2D" parent="Ground"]
+script = ExtResource("5_ink")
+kind = 0
+points = PackedVector2Array(-20, 0, 1300, 0)
+width = 4.0
+
+[node name="ArtLeft" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -80.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Player" type="Node2D" parent="ArtLeft" groups=["player"]]
+position = Vector2(220, 0)
+scale = Vector2(1.8, 1.8)
+script = ExtResource("3_stick")
+jumpsuit_color = Color(0.878, 0.482, 0.224, 1)
+pose = 2
+face = 1
+head_tilt = 5.0
+arm_r = 125.0
+elbow_r = 35.0
+hat = true
+
+[node name="ArtRight" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -80.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="CellWindow" type="Node2D" parent="ArtRight"]
+position = Vector2(-140, -300)
+scale = Vector2(0.8, 0.8)
+
+[node name="Wall" type="Node2D" parent="ArtRight/CellWindow"]
+script = ExtResource("5_ink")
+kind = 2
+size = Vector2(240, 280)
+fill_color = Color(0.894, 0.882, 0.855, 1)
+
+[node name="Sky" type="Node2D" parent="ArtRight/CellWindow"]
+script = ExtResource("5_ink")
+kind = 2
+size = Vector2(170, 200)
+fill_color = Color(0.737, 0.827, 0.878, 1)
+
+[node name="Bar0" type="Node2D" parent="ArtRight/CellWindow"]
+script = ExtResource("5_ink")
+kind = 0
+points = PackedVector2Array(-60, -100, -60, 100)
+line_color = Color(0.553, 0.576, 0.604, 1)
+width = 8.0
+
+[node name="Bar1" type="Node2D" parent="ArtRight/CellWindow"]
+script = ExtResource("5_ink")
+kind = 0
+points = PackedVector2Array(-30, -100, -30, 100)
+line_color = Color(0.553, 0.576, 0.604, 1)
+width = 8.0
+
+[node name="Bar2" type="Node2D" parent="ArtRight/CellWindow"]
+script = ExtResource("5_ink")
+kind = 0
+points = PackedVector2Array(0, -100, 0, 100)
+line_color = Color(0.553, 0.576, 0.604, 1)
+width = 8.0
+
+[node name="Bar3" type="Node2D" parent="ArtRight/CellWindow"]
+script = ExtResource("5_ink")
+kind = 0
+points = PackedVector2Array(30, -100, 30, 100)
+line_color = Color(0.553, 0.576, 0.604, 1)
+width = 8.0
+
+[node name="Bar4" type="Node2D" parent="ArtRight/CellWindow"]
+script = ExtResource("5_ink")
+kind = 0
+points = PackedVector2Array(60, -100, 60, 100)
+line_color = Color(0.553, 0.576, 0.604, 1)
+width = 8.0
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GameTitle" type="Label" parent="Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleText"
+text = "Mistaken Identity"
+horizontal_alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Faint"
+text = "Found 0 / 0"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Center/VBox"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Continue"
+
+[node name="PlayButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Play"
+
+[node name="ChaptersButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Chapters"
+
+[node name="CollectionButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Collection"
+
+[node name="CustomizeButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Customize"
+
+[node name="ResetButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Reset progress"
+
+[node name="SoundButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Sound: On"
+
+[node name="QuitButton" type="Button" parent="Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Quit"
+
+[node name="ResetConfirm" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Reset progress?"
+size = Vector2i(480, 180)
+ok_button_text = "Reset"
+dialog_text = "This forgets every fail and ending you've found, and re-locks anything they unlocked. It can't be undone."
+dialog_autowrap = true
+
+[node name="Gallery" parent="." instance=ExtResource("2_gallery")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="ChapterMenu" parent="." instance=ExtResource("6_chapters")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="Customize" parent="." instance=ExtResource("7_customize")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1

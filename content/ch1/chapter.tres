@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Chapter" format=3]
+
+[ext_resource type="Script" path="res://core/chapter.gd" id="1_vvo3t"]
+
+[resource]
+script = ExtResource("1_vvo3t")
+title = "Breakout"
+start_beat = "res://content/ch1/beats/01_cell.tres"

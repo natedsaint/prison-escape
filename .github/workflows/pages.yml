@@ -1,0 +1,87 @@
+# Builds the Web export and publishes it to GitHub Pages on every push to main.
+# Needs Settings > Pages > Source set to "GitHub Actions" (one-time).
+# Before exporting it runs the headless tests and the story check, so a broken
+# build never replaces the live one.
+name: Deploy web build to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push replaces a queued one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache Godot and Web templates
+        id: godot-cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-web
+
+      - name: Download Godot and the Web export templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          mkdir -p ~/godot
+          curl -fsSL -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          # The template bundle is large; only the single-threaded Web ones are needed.
+          curl -fsSL -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          dest=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$dest"
+          unzip -j -q /tmp/templates.tpz templates/version.txt \
+            templates/web_nothreads_release.zip templates/web_nothreads_debug.zip -d "$dest"
+
+      - name: Import the project
+        run: ~/godot/godot --headless --path . --import
+
+      - name: Run the tests
+        # A script error inside a test stops that test without failing the run,
+        # so treat any SCRIPT ERROR line as a failure too.
+        run: |
+          set -o pipefail
+          ~/godot/godot --headless --path . res://tools/smoke_test.tscn 2>&1 | tee test.log
+          ! grep -q "SCRIPT ERROR" test.log
+
+      - name: Check the story
+        run: ~/godot/godot --headless --path . --script res://tools/story_cli.gd -- validate
+
+      - name: Export the Web build
+        run: |
+          mkdir -p build/web
+          ~/godot/godot --headless --path . --export-release Web build/web/index.html
+          test -f build/web/index.wasm
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

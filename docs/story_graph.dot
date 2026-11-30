@@ -1,0 +1,17 @@
+digraph Story {
+  rankdir=LR;
+  node [fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+  subgraph cluster_ch1 {
+    label="Chapter 1: Breakout"; style=rounded; color="#999999";
+    beat_01_cell [shape=box, style=rounded, penwidth=2, label="START: The Cell"];
+    beat_02_corridor [shape=box, style=rounded, label="The Corridor"];
+  }
+  result_fail_vent [shape=octagon, style=filled, fillcolor="#f6c6c2", label="FAIL: Laser Show"];
+  result_fail_window [shape=octagon, style=filled, fillcolor="#f6c6c2", label="FAIL: Third Floor"];
+  result_ending_placeholder [shape=doubleoctagon, style=filled, fillcolor="#c5ecc9", label="ENDING: To Be Continued"];
+  beat_01_cell -> result_fail_vent [label="Use the crowbar on the vent"];
+  beat_01_cell -> result_fail_window [label="Use the crowbar on the window"];
+  beat_01_cell -> beat_02_corridor [label="Use the crowbar on the door"];
+  beat_02_corridor -> result_ending_placeholder [label="Keep going"];
+}

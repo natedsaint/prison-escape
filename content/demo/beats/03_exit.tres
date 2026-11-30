@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="Beat" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://core/choice.gd" id="1_p8boa"]
+[ext_resource type="Script" path="res://core/outcome.gd" id="2_gvob6"]
+[ext_resource type="Script" path="res://core/beat.gd" id="3_caqp6"]
+
+[sub_resource type="Resource" id="Resource_ibib3"]
+script = ExtResource("2_gvob6")
+condition = "count('alarm') >= 1"
+text = "The keypad is already locked. Your digging tripped the alarm, and the red lights come on."
+kind = 1
+result_id = &"fail_lockdown"
+result_title = "Lockdown"
+
+[sub_resource type="Resource" id="Resource_o4qc5"]
+script = ExtResource("2_gvob6")
+text = "1-2-3-4. Of course it works. You stroll out into the sunshine."
+kind = 2
+result_id = &"ending_quiet"
+result_title = "The Quiet Exit"
+
+[sub_resource type="Resource" id="Resource_8as3k"]
+script = ExtResource("1_p8boa")
+label = "Guess the code"
+outcomes = Array[ExtResource("2_gvob6")]([SubResource("Resource_ibib3"), SubResource("Resource_o4qc5")])
+
+[sub_resource type="Resource" id="Resource_gw52t"]
+script = ExtResource("2_gvob6")
+text = "You hit the keypad with the spoon until it gives up. Sirens wail, but you're already gone."
+kind = 2
+result_id = &"ending_loud"
+result_title = "Spoon Force"
+
+[sub_resource type="Resource" id="Resource_8jvi7"]
+script = ExtResource("1_p8boa")
+label = "Smash the keypad"
+condition = "has('spoon')"
+outcomes = Array[ExtResource("2_gvob6")]([SubResource("Resource_gw52t")])
+
+[sub_resource type="Resource" id="Resource_tfxn0"]
+script = ExtResource("2_gvob6")
+text = "Delicious. The door stays shut. The guard finds you sitting there holding the peel."
+kind = 1
+result_id = &"fail_snack"
+result_title = "Snack Break"
+
+[sub_resource type="Resource" id="Resource_udh0q"]
+script = ExtResource("1_p8boa")
+label = "Eat the banana"
+condition = "has('banana')"
+outcomes = Array[ExtResource("2_gvob6")]([SubResource("Resource_tfxn0")])
+
+[resource]
+script = ExtResource("3_caqp6")
+id = &"exit"
+title = "The Exit Door"
+text = "The exit has a keypad. Someone wrote the code on a sticky note, but half of it is torn off."
+placeholder_color = Color(0.24, 0.14, 0.14, 1)
+choices = Array[ExtResource("1_p8boa")]([SubResource("Resource_8as3k"), SubResource("Resource_8jvi7"), SubResource("Resource_udh0q")])

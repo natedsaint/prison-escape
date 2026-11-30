@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Beat" format=3]
+
+[ext_resource type="Script" path="res://core/choice.gd" id="1_0v03n"]
+[ext_resource type="Script" path="res://core/outcome.gd" id="2_am2gu"]
+[ext_resource type="PackedScene" path="res://content/ch1/scenes/02_corridor.tscn" id="3_yb2hg"]
+[ext_resource type="Script" path="res://core/beat.gd" id="4_d1lv8"]
+
+[sub_resource type="Resource" id="Resource_ihtvq"]
+script = ExtResource("2_am2gu")
+text = "To be continued..."
+anim = &"walk_off"
+kind = 2
+result_id = &"ending_placeholder"
+result_title = "To Be Continued"
+
+[sub_resource type="Resource" id="Resource_b8ql6"]
+script = ExtResource("1_0v03n")
+label = "Keep going"
+outcomes = Array[ExtResource("2_am2gu")]([SubResource("Resource_ihtvq")])
+
+[resource]
+script = ExtResource("4_d1lv8")
+title = "The Corridor"
+text = "You're out of your cell. The corridor stretches off in both directions, lined with other cells. (What happens next hasn't been written yet.)"
+placeholder_color = Color(0.2, 0.2, 0.22, 1)
+scene = ExtResource("3_yb2hg")
+choices = Array[ExtResource("1_0v03n")]([SubResource("Resource_b8ql6")])

@@ -1,0 +1,59 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="Mistaken Identity"
+config/description="Jailed for something someone with your face did. Click your way out."
+run/main_scene="res://ui/title_screen.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.957, 0.925, 0.847, 1)
+boot_splash/stretch_mode=0
+boot_splash/image="res://icon.png"
+config/icon="res://icon.png"
+
+[autoload]
+
+GameState="*res://autoload/game_state.gd"
+Progress="*res://autoload/progress.gd"
+Sfx="*res://autoload/sfx.gd"
+Transition="*res://autoload/transition.gd"
+Appearance="*res://autoload/appearance.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/size/min_width=640
+window/size/min_height=360
+
+[dotnet]
+
+project/assembly_name="Mistaken Identity"
+
+[game]
+
+story/chapters=PackedStringArray("res://content/ch1/chapter.tres")
+
+[gui]
+
+theme/custom="res://ui/theme/main_theme.tres"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

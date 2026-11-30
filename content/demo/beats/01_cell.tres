@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="Beat" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://core/choice.gd" id="1_nnfcm"]
+[ext_resource type="Script" path="res://core/outcome.gd" id="2_3op4i"]
+[ext_resource type="Script" path="res://core/beat.gd" id="3_plifd"]
+
+[sub_resource type="Resource" id="Resource_2g0t5"]
+script = ExtResource("2_3op4i")
+text = "You pocket the spoon and lean on the door. It was never locked."
+effects = {
+"spoon": true
+}
+next_beat = "res://content/demo/beats/02_corridor.tres"
+
+[sub_resource type="Resource" id="Resource_wpqvf"]
+script = ExtResource("1_nnfcm")
+label = "Take the spoon"
+outcomes = Array[ExtResource("2_3op4i")]([SubResource("Resource_2g0t5")])
+
+[sub_resource type="Resource" id="Resource_ld3cg"]
+script = ExtResource("2_3op4i")
+text = "You grab the banana and lean on the door. It was never locked."
+effects = {
+"banana": true
+}
+next_beat = "res://content/demo/beats/02_corridor.tres"
+
+[sub_resource type="Resource" id="Resource_c2i8e"]
+script = ExtResource("1_nnfcm")
+label = "Take the banana"
+outcomes = Array[ExtResource("2_3op4i")]([SubResource("Resource_ld3cg")])
+
+[sub_resource type="Resource" id="Resource_jvcpa"]
+script = ExtResource("2_3op4i")
+text = "The guard wakes up. He is not here to help."
+kind = 1
+result_id = &"fail_yell"
+result_title = "Wake-Up Call"
+
+[sub_resource type="Resource" id="Resource_dvy40"]
+script = ExtResource("1_nnfcm")
+label = "Yell for help"
+outcomes = Array[ExtResource("2_3op4i")]([SubResource("Resource_jvcpa")])
+
+[resource]
+script = ExtResource("3_plifd")
+id = &"cell"
+title = "Holding Cell"
+text = "You wake up in a cell. Your old cellmate left in a hurry: a spoon and a banana sit on the bunk. The guard outside is snoring. You only have time to grab one."
+placeholder_color = Color(0.16, 0.17, 0.24, 1)
+choices = Array[ExtResource("1_nnfcm")]([SubResource("Resource_wpqvf"), SubResource("Resource_c2i8e"), SubResource("Resource_dvy40")])

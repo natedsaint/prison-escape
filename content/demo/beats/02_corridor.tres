@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="Beat" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://core/choice.gd" id="1_18opl"]
+[ext_resource type="Script" path="res://core/outcome.gd" id="2_5wu6t"]
+[ext_resource type="Script" path="res://core/beat.gd" id="3_un7ye"]
+
+[sub_resource type="Resource" id="Resource_q30g7"]
+script = ExtResource("2_5wu6t")
+text = "You eat the banana and toss the peel. The guard slips, slides and takes a long nap. Nobody heard a thing."
+effects = {
+"banana": false
+}
+next_beat = "res://content/demo/beats/03_exit.tres"
+
+[sub_resource type="Resource" id="Resource_i7hvq"]
+script = ExtResource("1_18opl")
+label = "Throw the banana"
+condition = "has('banana')"
+outcomes = Array[ExtResource("2_5wu6t")]([SubResource("Resource_q30g7")])
+
+[sub_resource type="Resource" id="Resource_bgk6k"]
+script = ExtResource("2_5wu6t")
+text = "Three hours of spoon digging later, you pop up past the guard. Somewhere, a motion sensor blinks."
+effects = {
+"alarm": "+1"
+}
+next_beat = "res://content/demo/beats/03_exit.tres"
+
+[sub_resource type="Resource" id="Resource_gbhxb"]
+script = ExtResource("1_18opl")
+label = "Dig under the floor"
+condition = "has('spoon')"
+outcomes = Array[ExtResource("2_5wu6t")]([SubResource("Resource_bgk6k")])
+
+[sub_resource type="Resource" id="Resource_oi4ub"]
+script = ExtResource("2_5wu6t")
+condition = "seen('fail_sneak')"
+text = "You step over the squeaky tile. You remember it from last time."
+next_beat = "res://content/demo/beats/03_exit.tres"
+
+[sub_resource type="Resource" id="Resource_ur7fe"]
+script = ExtResource("2_5wu6t")
+text = "One tile squeaks like a rubber duck. The guard looks up from his crossword."
+kind = 1
+result_id = &"fail_sneak"
+result_title = "Squeaky Tile"
+
+[sub_resource type="Resource" id="Resource_ixfti"]
+script = ExtResource("1_18opl")
+label = "Sneak past"
+outcomes = Array[ExtResource("2_5wu6t")]([SubResource("Resource_oi4ub"), SubResource("Resource_ur7fe")])
+
+[sub_resource type="Resource" id="Resource_xfkf5"]
+script = ExtResource("2_5wu6t")
+text = "He picks crosswords as the weapon. He has trained his whole life for this. You lose, and you're back in the cell."
+kind = 1
+result_id = &"fail_duel"
+result_title = "Crossword Duel"
+
+[sub_resource type="Resource" id="Resource_qropa"]
+script = ExtResource("1_18opl")
+label = "Challenge him to a duel"
+outcomes = Array[ExtResource("2_5wu6t")]([SubResource("Resource_xfkf5")])
+
+[resource]
+script = ExtResource("3_un7ye")
+id = &"corridor"
+title = "The Corridor"
+text = "A guard stands between you and the exit, frowning at a crossword. The floor tiles look old and loose."
+placeholder_color = Color(0.13, 0.2, 0.17, 1)
+choices = Array[ExtResource("1_18opl")]([SubResource("Resource_i7hvq"), SubResource("Resource_gbhxb"), SubResource("Resource_ixfti"), SubResource("Resource_qropa")])

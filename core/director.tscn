@@ -1,0 +1,227 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/director.gd" id="1_director"]
+[ext_resource type="Script" path="res://ui/choice_menu.gd" id="2_menu"]
+[ext_resource type="PackedScene" path="res://ui/result_screen.tscn" id="3_result"]
+[ext_resource type="PackedScene" path="res://ui/debug_panel.tscn" id="4_debug"]
+[ext_resource type="PackedScene" path="res://ui/rewind_menu.tscn" id="5_rewind"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_frame"]
+bg_color = Color(0.984, 0.965, 0.918, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.165, 0.141, 0.125, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.165, 0.141, 0.125, 0.9)
+shadow_size = 1
+shadow_offset = Vector2(6, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_border"]
+draw_center = false
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.165, 0.141, 0.125, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Director" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_director")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.957, 0.925, 0.847, 1)
+
+[node name="StageFrame" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -600.0
+offset_top = 20.0
+offset_right = 600.0
+offset_bottom = 420.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_frame")
+
+[node name="StageFill" type="ColorRect" parent="StageFrame"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.984, 0.965, 0.918, 1)
+
+[node name="PlaceholderLabel" type="Label" parent="StageFrame"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.35)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 56
+text = "Beat"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stage" type="Control" parent="StageFrame"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StageBorder" type="Panel" parent="StageFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_border")
+
+[node name="TextBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -580.0
+offset_top = 432.0
+offset_right = 580.0
+offset_bottom = 580.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="TextBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Caption"
+text = "Title"
+
+[node name="BodyLabel" type="Label" parent="TextBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Body"
+autowrap_mode = 3
+
+[node name="ChoiceMenu" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -600.0
+offset_top = 592.0
+offset_right = 600.0
+offset_bottom = 700.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+script = ExtResource("2_menu")
+
+[node name="HomeButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 30.0
+offset_right = -50.0
+offset_bottom = 70.0
+grow_horizontal = 0
+tooltip_text = "Back to the title screen (Esc). Your place is saved."
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Menu"
+
+[node name="ResultScreen" parent="." instance=ExtResource("3_result")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="RewindMenu" parent="." instance=ExtResource("5_rewind")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="ChapterCard" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.165, 0.141, 0.125, 1)
+
+[node name="VBox" type="VBoxContainer" parent="ChapterCard"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -90.0
+offset_right = 500.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ChapterNumber" type="Label" parent="ChapterCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.878, 0.647, 0.149, 1)
+theme_override_font_sizes/font_size = 30
+text = "Chapter 1"
+horizontal_alignment = 1
+
+[node name="ChapterTitle" type="Label" parent="ChapterCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.984, 0.965, 0.918, 1)
+theme_override_font_sizes/font_size = 72
+text = "Title"
+horizontal_alignment = 1
+
+[node name="DebugPanel" parent="." instance=ExtResource("4_debug")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1

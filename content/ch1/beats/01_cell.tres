@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="Beat" format=3]
+
+[ext_resource type="Script" path="res://core/choice.gd" id="1_d5nsh"]
+[ext_resource type="Script" path="res://core/outcome.gd" id="2_vp270"]
+[ext_resource type="PackedScene" path="res://content/ch1/scenes/01_cell.tscn" id="3_eu20d"]
+[ext_resource type="Script" path="res://core/beat.gd" id="4_x8cxh"]
+
+[sub_resource type="Resource" id="Resource_1ochr"]
+script = ExtResource("2_vp270")
+text = "You crawl into the vent. It has a laser defense system. You are now a small, tidy pile of ashes."
+anim = &"vent_lasers"
+kind = 1
+result_id = &"fail_vent"
+result_title = "Laser Show"
+
+[sub_resource type="Resource" id="Resource_gj4f8"]
+script = ExtResource("1_d5nsh")
+label = "Use the crowbar on the vent"
+outcomes = Array[ExtResource("2_vp270")]([SubResource("Resource_1ochr")])
+
+[sub_resource type="Resource" id="Resource_dar6i"]
+script = ExtResource("2_vp270")
+text = "The bars pop right out. You squeeze through and discover you're on the third floor. The ground is very hard."
+anim = &"window_drop"
+kind = 1
+result_id = &"fail_window"
+result_title = "Third Floor"
+
+[sub_resource type="Resource" id="Resource_dutkh"]
+script = ExtResource("1_d5nsh")
+label = "Use the crowbar on the window"
+outcomes = Array[ExtResource("2_vp270")]([SubResource("Resource_dar6i")])
+
+[sub_resource type="Resource" id="Resource_6ntx7"]
+script = ExtResource("2_vp270")
+text = "The lock gives with a satisfying clunk. The cell door swings open."
+anim = &"pry_door"
+next_beat = "res://content/ch1/beats/02_corridor.tres"
+
+[sub_resource type="Resource" id="Resource_8k3xd"]
+script = ExtResource("1_d5nsh")
+label = "Use the crowbar on the door"
+outcomes = Array[ExtResource("2_vp270")]([SubResource("Resource_6ntx7")])
+
+[resource]
+script = ExtResource("4_x8cxh")
+title = "The Cell"
+text = "You're in prison for something you didn't do. Someone with your face did it. You've pried the cover off the air vent, and inside you found a crowbar."
+placeholder_color = Color(0.2, 0.2, 0.22, 1)
+scene = ExtResource("3_eu20d")
+choices = Array[ExtResource("1_d5nsh")]([SubResource("Resource_gj4f8"), SubResource("Resource_dutkh"), SubResource("Resource_8k3xd")])
