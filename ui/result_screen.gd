@@ -11,6 +11,7 @@ signal continue_pressed
 signal menu_pressed
 
 @onready var _dim: ColorRect = $Dim
+@onready var _center: Control = $Center
 @onready var _panel: Control = %Panel
 @onready var _kind: Label = %KindLabel
 @onready var _title: Label = %ResultTitle
@@ -32,7 +33,11 @@ func _ready() -> void:
 
 ## count_text is e.g. "Fails found: 3 / 5" (hidden when empty).
 ## continue_text labels the Continue button; empty hides it.
-func show_result(outcome: Outcome, is_new: bool, count_text := "", continue_text := "") -> void:
+## over_scene: an ending sequence is playing behind, so skip the dim and sit
+## the card in the lower part of the screen, leaving the animation visible.
+func show_result(outcome: Outcome, is_new: bool, count_text := "", continue_text := "", over_scene := false) -> void:
+	_dim.visible = not over_scene
+	_center.anchor_top = 0.5 if over_scene else 0.0
 	_count.text = count_text
 	_count.visible = not count_text.is_empty()
 	var is_fail := outcome.kind == Outcome.Kind.FAIL

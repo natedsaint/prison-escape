@@ -3,7 +3,10 @@
 [ext_resource type="Script" path="res://core/choice.gd" id="1_kcxx3"]
 [ext_resource type="Script" path="res://core/outcome.gd" id="2_hsjeq"]
 [ext_resource type="PackedScene" path="res://content/ch1/scenes/04_yard.tscn" id="3_03dbr"]
+[ext_resource type="PackedScene" path="res://content/ch1/endings/escape_allies.tscn" id="3_3tcsg"]
 [ext_resource type="Script" path="res://core/beat.gd" id="4_3tcsg"]
+[ext_resource type="PackedScene" path="res://content/ch1/endings/solo_escape.tscn" id="4_a6lp5"]
+[ext_resource type="PackedScene" path="res://content/ch1/endings/running_away.tscn" id="5_3tcsg"]
 
 [sub_resource type="Resource" id="Resource_a6lp5"]
 script = ExtResource("2_hsjeq")
@@ -13,14 +16,18 @@ anim = &"motorcycle"
 kind = 2
 result_id = &"ending_allies"
 result_title = "Escape Allies"
+ending_scene = ExtResource("3_3tcsg")
+music = &"escape_allies"
 
 [sub_resource type="Resource" id="Resource_fa5u1"]
 script = ExtResource("2_hsjeq")
-text = "You jump on and smash straight through the fence and out onto the open road. Free. Somewhere behind you, your cellmate is still sitting on the floor of the cell."
+text = "You jump on and smash straight through the fence and out onto the open road. Wind in your face, the sun going down, nothing but road ahead."
 anim = &"motorcycle"
 kind = 2
-result_id = &"ending_left_behind"
-result_title = "Left Behind"
+result_id = &"ending_solo"
+result_title = "Solo Escape"
+ending_scene = ExtResource("4_a6lp5")
+music = &"escape_allies"
 
 [sub_resource type="Resource" id="Resource_xb1e6"]
 script = ExtResource("1_kcxx3")
@@ -35,6 +42,8 @@ anim = &"climb_fence"
 kind = 2
 result_id = &"ending_allies"
 result_title = "Escape Allies"
+ending_scene = ExtResource("5_3tcsg")
+music = &"escape_allies"
 
 [sub_resource type="Resource" id="Resource_tcxdp"]
 script = ExtResource("2_hsjeq")

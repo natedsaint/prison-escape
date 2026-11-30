@@ -1,0 +1,368 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/art/ending_scene.gd" id="1_qcggm"]
+[ext_resource type="Script" path="res://core/art/ink_shape.gd" id="2_bhkew"]
+[ext_resource type="Script" path="res://core/art/motion.gd" id="3_dayig"]
+[ext_resource type="Script" path="res://core/art/stick_figure.gd" id="4_m4btt"]
+
+[node name="SoloEscape" type="Node2D" unique_id=1416291832]
+script = ExtResource("1_qcggm")
+background = Color(0.9647059, 0.76862746, 0.56078434, 1)
+
+[node name="HighSky" type="Node2D" parent="." unique_id=506306017]
+position = Vector2(640, 50)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(1400, 100)
+fill_color = Color(0.972549, 0.8627451, 0.68235296, 1)
+width = 0.0
+boil = false
+
+[node name="Sun" type="Node2D" parent="." unique_id=88724161]
+position = Vector2(880, 215)
+script = ExtResource("2_bhkew")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(190, 190)
+fill_color = Color(0.9490196, 0.6509804, 0.3529412, 1)
+line_color = Color(0.8784314, 0.5176471, 0.22745098, 1)
+
+[node name="Hills" type="Node2D" parent="." unique_id=999005772]
+script = ExtResource("3_dayig")
+speed = 30.0
+period = 640.0
+
+[node name="Hill0" type="Node2D" parent="Hills" unique_id=1254263626]
+script = ExtResource("2_bhkew")
+kind = 3
+points = PackedVector2Array(-40, 232, 160, 170, 330, 214, 520, 160, 680, 232)
+fill_color = Color(0.7882353, 0.54509807, 0.3529412, 1)
+
+[node name="Hill1" type="Node2D" parent="Hills" unique_id=1271090993]
+position = Vector2(640, 0)
+script = ExtResource("2_bhkew")
+kind = 3
+points = PackedVector2Array(-40, 232, 160, 170, 330, 214, 520, 160, 680, 232)
+fill_color = Color(0.7882353, 0.54509807, 0.3529412, 1)
+
+[node name="Hill2" type="Node2D" parent="Hills" unique_id=702703352]
+position = Vector2(1280, 0)
+script = ExtResource("2_bhkew")
+kind = 3
+points = PackedVector2Array(-40, 232, 160, 170, 330, 214, 520, 160, 680, 232)
+fill_color = Color(0.7882353, 0.54509807, 0.3529412, 1)
+
+[node name="Hill3" type="Node2D" parent="Hills" unique_id=1858544186]
+position = Vector2(1920, 0)
+script = ExtResource("2_bhkew")
+kind = 3
+points = PackedVector2Array(-40, 232, 160, 170, 330, 214, 520, 160, 680, 232)
+fill_color = Color(0.7882353, 0.54509807, 0.3529412, 1)
+
+[node name="Ground" type="Node2D" parent="." unique_id=1324897465]
+position = Vector2(640, 480)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(1400, 500)
+fill_color = Color(0.84705883, 0.6901961, 0.47843137, 1)
+width = 0.0
+boil = false
+
+[node name="Horizon" type="Node2D" parent="." unique_id=664490526]
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(-20, 232, 1300, 232)
+
+[node name="Road" type="Node2D" parent="." unique_id=2112225749]
+position = Vector2(640, 296)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(1400, 60)
+fill_color = Color(0.43529412, 0.41568628, 0.4, 1)
+
+[node name="Dashes" type="Node2D" parent="." unique_id=41758624]
+script = ExtResource("3_dayig")
+speed = 640.0
+period = 160.0
+
+[node name="Dash0" type="Node2D" parent="Dashes" unique_id=1635393687]
+position = Vector2(0, 296)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(70, 8)
+fill_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+width = 0.0
+
+[node name="Dash1" type="Node2D" parent="Dashes" unique_id=1104024426]
+position = Vector2(160, 296)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(70, 8)
+fill_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+width = 0.0
+
+[node name="Dash2" type="Node2D" parent="Dashes" unique_id=2041978845]
+position = Vector2(320, 296)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(70, 8)
+fill_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+width = 0.0
+
+[node name="Dash3" type="Node2D" parent="Dashes" unique_id=1120345039]
+position = Vector2(480, 296)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(70, 8)
+fill_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+width = 0.0
+
+[node name="Dash4" type="Node2D" parent="Dashes" unique_id=277957944]
+position = Vector2(640, 296)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(70, 8)
+fill_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+width = 0.0
+
+[node name="Dash5" type="Node2D" parent="Dashes" unique_id=22050477]
+position = Vector2(800, 296)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(70, 8)
+fill_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+width = 0.0
+
+[node name="Dash6" type="Node2D" parent="Dashes" unique_id=903935122]
+position = Vector2(960, 296)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(70, 8)
+fill_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+width = 0.0
+
+[node name="Dash7" type="Node2D" parent="Dashes" unique_id=1601895567]
+position = Vector2(1120, 296)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(70, 8)
+fill_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+width = 0.0
+
+[node name="Dash8" type="Node2D" parent="Dashes" unique_id=296321966]
+position = Vector2(1280, 296)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(70, 8)
+fill_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+width = 0.0
+
+[node name="Dash9" type="Node2D" parent="Dashes" unique_id=1057857113]
+position = Vector2(1440, 296)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(70, 8)
+fill_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+width = 0.0
+
+[node name="Dash10" type="Node2D" parent="Dashes" unique_id=1553771098]
+position = Vector2(1600, 296)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(70, 8)
+fill_color = Color(0.9529412, 0.9019608, 0.76862746, 1)
+width = 0.0
+
+[node name="Posts" type="Node2D" parent="." unique_id=406027412]
+script = ExtResource("3_dayig")
+speed = 900.0
+period = 320.0
+
+[node name="Post0" type="Node2D" parent="Posts" unique_id=959579026]
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(0, 262, 0, 206)
+line_color = Color(0.5411765, 0.3529412, 0.22745098, 1)
+width = 6.0
+
+[node name="Post1" type="Node2D" parent="Posts" unique_id=1683403228]
+position = Vector2(320, 0)
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(0, 262, 0, 206)
+line_color = Color(0.5411765, 0.3529412, 0.22745098, 1)
+width = 6.0
+
+[node name="Post2" type="Node2D" parent="Posts" unique_id=226675734]
+position = Vector2(640, 0)
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(0, 262, 0, 206)
+line_color = Color(0.5411765, 0.3529412, 0.22745098, 1)
+width = 6.0
+
+[node name="Post3" type="Node2D" parent="Posts" unique_id=1948460674]
+position = Vector2(960, 0)
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(0, 262, 0, 206)
+line_color = Color(0.5411765, 0.3529412, 0.22745098, 1)
+width = 6.0
+
+[node name="Post4" type="Node2D" parent="Posts" unique_id=1035789404]
+position = Vector2(1280, 0)
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(0, 262, 0, 206)
+line_color = Color(0.5411765, 0.3529412, 0.22745098, 1)
+width = 6.0
+
+[node name="Post5" type="Node2D" parent="Posts" unique_id=202941069]
+position = Vector2(1600, 0)
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(0, 262, 0, 206)
+line_color = Color(0.5411765, 0.3529412, 0.22745098, 1)
+width = 6.0
+
+[node name="Bike" type="Node2D" parent="." unique_id=1467244281]
+position = Vector2(560, 312)
+script = ExtResource("3_dayig")
+mode = 2
+speed = 3.0
+amplitude = 2.0
+
+[node name="BackWheel" type="Node2D" parent="Bike" unique_id=1391656950]
+position = Vector2(-55, -32)
+script = ExtResource("2_bhkew")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(64, 64)
+fill_color = Color(0.22745098, 0.20784314, 0.19607843, 1)
+
+[node name="BackWheelSpokes" type="Node2D" parent="Bike" unique_id=584485773]
+position = Vector2(-55, -32)
+script = ExtResource("3_dayig")
+mode = 1
+speed = 14.0
+
+[node name="Spoke0" type="Node2D" parent="Bike/BackWheelSpokes" unique_id=240934676]
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(24, 0, -24, 0)
+line_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+
+[node name="Spoke1" type="Node2D" parent="Bike/BackWheelSpokes" unique_id=1509861086]
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(11.999999, 20.78461, -11.999999, -20.78461)
+line_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+
+[node name="Spoke2" type="Node2D" parent="Bike/BackWheelSpokes" unique_id=1346503426]
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(-12.000002, 20.784609, 12.000002, -20.784609)
+line_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+
+[node name="BackWheelHub" type="Node2D" parent="Bike" unique_id=350515863]
+position = Vector2(-55, -32)
+script = ExtResource("2_bhkew")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(14, 14)
+fill_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+width = 2.0
+
+[node name="FrontWheel" type="Node2D" parent="Bike" unique_id=1143931582]
+position = Vector2(58, -32)
+script = ExtResource("2_bhkew")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(64, 64)
+fill_color = Color(0.22745098, 0.20784314, 0.19607843, 1)
+
+[node name="FrontWheelSpokes" type="Node2D" parent="Bike" unique_id=1386075341]
+position = Vector2(58, -32)
+script = ExtResource("3_dayig")
+mode = 1
+speed = 14.0
+
+[node name="Spoke0" type="Node2D" parent="Bike/FrontWheelSpokes" unique_id=1433230878]
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(24, 0, -24, 0)
+line_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+
+[node name="Spoke1" type="Node2D" parent="Bike/FrontWheelSpokes" unique_id=255619749]
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(11.999999, 20.78461, -11.999999, -20.78461)
+line_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+
+[node name="Spoke2" type="Node2D" parent="Bike/FrontWheelSpokes" unique_id=464398522]
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(-12.000002, 20.784609, 12.000002, -20.784609)
+line_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+
+[node name="FrontWheelHub" type="Node2D" parent="Bike" unique_id=1014161075]
+position = Vector2(58, -32)
+script = ExtResource("2_bhkew")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(14, 14)
+fill_color = Color(0.5529412, 0.5764706, 0.6039216, 1)
+width = 2.0
+
+[node name="Body" type="Node2D" parent="Bike" unique_id=1591512619]
+script = ExtResource("2_bhkew")
+kind = 3
+points = PackedVector2Array(-62, -54, 36, -54, 62, -36, -24, -32)
+fill_color = Color(0.78431374, 0.33333334, 0.23921569, 1)
+
+[node name="Seat" type="Node2D" parent="Bike" unique_id=310827900]
+position = Vector2(-22, -64)
+script = ExtResource("2_bhkew")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(74, 14)
+fill_color = Color(0.16470589, 0.14117648, 0.1254902, 1)
+
+[node name="Fork" type="Node2D" parent="Bike" unique_id=1953264745]
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(58, -32, 42, -88)
+width = 6.0
+
+[node name="Bars" type="Node2D" parent="Bike" unique_id=347014597]
+script = ExtResource("2_bhkew")
+kind = 0
+points = PackedVector2Array(32, -92, 54, -84)
+width = 6.0
+
+[node name="Exhaust" type="Node2D" parent="Bike" unique_id=1271667316]
+position = Vector2(-92, -30)
+script = ExtResource("2_bhkew")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(26, 18)
+fill_color = Color(0.972549, 0.9647059, 0.9411765, 0.7)
+width = 1.5
+
+[node name="Player" type="Node2D" parent="Bike" unique_id=255113948 groups=["player"]]
+position = Vector2(6, -12)
+script = ExtResource("4_m4btt")
+pose = 10
+face = 1
+lean = -5.0
+arm_l = 20.0
+elbow_l = 30.0
+arm_r = 75.0
+elbow_r = -15.0
+leg_l = 85.0
+knee_l = 90.0
+leg_r = 80.0
+knee_r = 90.0
+hat = true
+hat_shape = 4
+hat_color = Color(0.8784314, 0.48235294, 0.22352941, 1)
+jumpsuit_color = Color(0.8784314, 0.48235294, 0.22352941, 1)

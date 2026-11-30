@@ -37,6 +37,7 @@ func _ready() -> void:
 	await _check_director_art()
 	await _check_continue()
 	await _check_customize()
+	await _check_endings()
 
 	print("\n" + ("ALL PASSED" if _failures == 0 else "%d FAILED" % _failures))
 	get_tree().quit(0 if _failures == 0 else 1)
@@ -191,6 +192,8 @@ func _check_graph_export() -> void:
 	_expect("count('alarm') #gt;= 1" in mermaid, true, "mermaid escapes >")
 	_expect("Sneak past · otherwise" in mermaid, true, "fallback outcome says otherwise")
 	_expect("START: Holding Cell" in dot, true, "start beat is marked")
+	var page := StoryGraph._html(mermaid)
+	_expect(["flowchart LR" in page, "min-width: 100%;" in page], [true, true], "the HTML page holds the diagram and its styles")
 
 
 func _check_debug_panel() -> void:
@@ -261,7 +264,7 @@ func _check_chapter1() -> void:
 	_expect([index.beat_paths.size(), index.of_kind(Outcome.Kind.FAIL).size(), index.of_kind(Outcome.Kind.ENDING).size()],
 			[4, 6, 2], "chapter 1: cell, open door, corridor and yard; 6 fails; 2 endings")
 	_expect(index.of_kind(Outcome.Kind.ENDING).map(func(e: StoryIndex.Entry) -> String: return e.title),
-			["Escape Allies", "Left Behind"], "the endings are about who you escaped with")
+			["Escape Allies", "Solo Escape"], "the endings are about who you escaped with")
 	_expect(validator.explorer.unreachable.size(), 0, "every result is reachable")
 	_expect(validator.explorer.doomed.size(), 0, "no doomed spots yet")
 
@@ -279,7 +282,7 @@ func _check_chapter1() -> void:
 	_expect(_play(out + ["Door 3 (right)"], CH1), "beat:04_yard", "door 3: out to the yard")
 	var alone := out + ["Door 3 (right)"]
 	var together := ["Use the crowbar on the door", "Take them with you", "Door 3 (right)"]
-	_expect(_play(alone + ["Take the motorcycle"], CH1), "ending_left_behind", "riding off alone: Left Behind")
+	_expect(_play(alone + ["Take the motorcycle"], CH1), "ending_solo", "riding off alone: Solo Escape")
 	_expect(_play(together + ["Take the motorcycle"], CH1), "ending_allies", "riding off with your cellmate: Escape Allies")
 	_expect(_play(alone + ["Climb the fence"], CH1), "fail_climb", "climbing alone: stuck in the razor wire")
 	_expect(_play(together + ["Climb the fence"], CH1), "ending_allies", "climbing over with your cellmate: Escape Allies too")
@@ -401,6 +404,56 @@ func _check_director_art() -> void:
 	_expect(GameState.current_beat.get_id(), "01_cell", "rewinding returns to the cell")
 	director.queue_free()
 	await get_tree().process_frame
+
+
+func _check_endings() -> void:
+	var yard := load(YARD) as Beat
+	var endings := []
+	for choice in yard.choices:
+		for o in choice.outcomes:
+			if o.kind == Outcome.Kind.ENDING:
+				endings.append([choice.label, String(o.result_id), o.ending_scene.instantiate().name if o.ending_scene else "", o.music])
+	_expect(endings, [["Take the motorcycle", "ending_allies", &"EscapeAllies", &"escape_allies"],
+			["Take the motorcycle", "ending_solo", &"SoloEscape", &"escape_allies"],
+			["Climb the fence", "ending_allies", &"RunningAway", &"escape_allies"]],
+			"each escape has its own sequence: riding together, riding solo, or running away together")
+	for song in Sfx.SONGS:
+		var wav := Sfx.get_music(song) as AudioStreamWAV
+		_expect([wav != null and wav.data.size() > 100000, wav.loop_mode if wav else -1], [true, AudioStreamWAV.LOOP_FORWARD],
+				"song %s synthesizes and loops" % song)
+
+	_reset_progress()
+	var director: Control = (load(DIRECTOR) as PackedScene).instantiate()
+	add_child(director)
+	await get_tree().process_frame
+	director.start_chapter(YARD, {"cellmate": "with"})
+	(director.get_node("%ChoiceMenu").get_child(0) as Button).pressed.emit()  # Take the motorcycle
+	await get_tree().process_frame
+	var layer := director.get_node("%EndingLayer") as Control
+	var result := director.get_node("%ResultScreen") as Control
+	_expect([layer.visible, layer.get_child(0).name if layer.get_child_count() else "", Sfx.current_music],
+			[true, &"EscapeAllies", &"escape_allies"], "Escape Allies plays its sequence and music")
+	_expect([(result.get_node("Dim") as CanvasItem).visible, result.visible], [false, true], "the card sits over the sequence, undimmed")
+	director.rewind_to(0)
+	await get_tree().process_frame
+	_expect([layer.visible, Sfx.current_music], [false, &""], "going back clears the sequence and stops the music")
+	director.start_chapter(YARD, {"cellmate": "left"})
+	(director.get_node("%ChoiceMenu").get_child(0) as Button).pressed.emit()
+	await get_tree().process_frame
+	_expect([layer.get_child(layer.get_child_count() - 1).name, Sfx.current_music], [&"SoloEscape", &"escape_allies"],
+			"Solo Escape rides off alone to the same music")
+	var solo_scene := layer.get_child(layer.get_child_count() - 1)
+	_expect([solo_scene.get_node_or_null("Bike/Player") != null, solo_scene.get_node_or_null("Bike/Cellmate") == null], [true, true],
+			"just you on the bike")
+	director.start_chapter(YARD, {"cellmate": "with"})
+	(director.get_node("%ChoiceMenu").get_child(1) as Button).pressed.emit()  # Climb the fence
+	await get_tree().process_frame
+	var run_scene := layer.get_child(layer.get_child_count() - 1)
+	_expect([run_scene.name, (run_scene.get_node("Runners") as Motion).mode, run_scene.get_node("Runners").get_child_count()],
+			[&"RunningAway", Motion.Mode.STRIDE, 2], "climbing over together ends with the two of you running away")
+	director.queue_free()
+	await get_tree().process_frame
+	Sfx.stop_music()
 
 
 func _check_customize() -> void:

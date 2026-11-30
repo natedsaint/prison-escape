@@ -1,0 +1,306 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/art/ending_scene.gd" id="1_culdr"]
+[ext_resource type="Script" path="res://core/art/ink_shape.gd" id="2_fnte1"]
+[ext_resource type="Script" path="res://core/art/motion.gd" id="3_784l2"]
+[ext_resource type="Script" path="res://core/art/stick_figure.gd" id="4_gffud"]
+
+[node name="RunningAway" type="Node2D" unique_id=1416291832]
+script = ExtResource("1_culdr")
+background = Color(0.9647059, 0.76862746, 0.56078434, 1)
+
+[node name="HighSky" type="Node2D" parent="." unique_id=506306017]
+position = Vector2(640, 50)
+script = ExtResource("2_fnte1")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(1400, 100)
+fill_color = Color(0.972549, 0.8627451, 0.68235296, 1)
+width = 0.0
+boil = false
+
+[node name="Sun" type="Node2D" parent="." unique_id=88724161]
+position = Vector2(880, 215)
+script = ExtResource("2_fnte1")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(190, 190)
+fill_color = Color(0.9490196, 0.6509804, 0.3529412, 1)
+line_color = Color(0.8784314, 0.5176471, 0.22745098, 1)
+
+[node name="Hills" type="Node2D" parent="." unique_id=999005772]
+script = ExtResource("3_784l2")
+speed = 30.0
+period = 640.0
+
+[node name="Hill0" type="Node2D" parent="Hills" unique_id=1254263626]
+script = ExtResource("2_fnte1")
+kind = 3
+points = PackedVector2Array(-40, 232, 160, 170, 330, 214, 520, 160, 680, 232)
+fill_color = Color(0.7882353, 0.54509807, 0.3529412, 1)
+
+[node name="Hill1" type="Node2D" parent="Hills" unique_id=1271090993]
+position = Vector2(640, 0)
+script = ExtResource("2_fnte1")
+kind = 3
+points = PackedVector2Array(-40, 232, 160, 170, 330, 214, 520, 160, 680, 232)
+fill_color = Color(0.7882353, 0.54509807, 0.3529412, 1)
+
+[node name="Hill2" type="Node2D" parent="Hills" unique_id=702703352]
+position = Vector2(1280, 0)
+script = ExtResource("2_fnte1")
+kind = 3
+points = PackedVector2Array(-40, 232, 160, 170, 330, 214, 520, 160, 680, 232)
+fill_color = Color(0.7882353, 0.54509807, 0.3529412, 1)
+
+[node name="Hill3" type="Node2D" parent="Hills" unique_id=1858544186]
+position = Vector2(1920, 0)
+script = ExtResource("2_fnte1")
+kind = 3
+points = PackedVector2Array(-40, 232, 160, 170, 330, 214, 520, 160, 680, 232)
+fill_color = Color(0.7882353, 0.54509807, 0.3529412, 1)
+
+[node name="Ground" type="Node2D" parent="." unique_id=1324897465]
+position = Vector2(640, 480)
+script = ExtResource("2_fnte1")
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(1400, 500)
+fill_color = Color(0.84705883, 0.6901961, 0.47843137, 1)
+width = 0.0
+boil = false
+
+[node name="Horizon" type="Node2D" parent="." unique_id=664490526]
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(-20, 232, 1300, 232)
+
+[node name="Posts" type="Node2D" parent="." unique_id=406027412]
+script = ExtResource("3_784l2")
+speed = 900.0
+period = 320.0
+
+[node name="Post0" type="Node2D" parent="Posts" unique_id=959579026]
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(0, 262, 0, 206)
+line_color = Color(0.5411765, 0.3529412, 0.22745098, 1)
+width = 6.0
+
+[node name="Post1" type="Node2D" parent="Posts" unique_id=1683403228]
+position = Vector2(320, 0)
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(0, 262, 0, 206)
+line_color = Color(0.5411765, 0.3529412, 0.22745098, 1)
+width = 6.0
+
+[node name="Post2" type="Node2D" parent="Posts" unique_id=226675734]
+position = Vector2(640, 0)
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(0, 262, 0, 206)
+line_color = Color(0.5411765, 0.3529412, 0.22745098, 1)
+width = 6.0
+
+[node name="Post3" type="Node2D" parent="Posts" unique_id=1948460674]
+position = Vector2(960, 0)
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(0, 262, 0, 206)
+line_color = Color(0.5411765, 0.3529412, 0.22745098, 1)
+width = 6.0
+
+[node name="Post4" type="Node2D" parent="Posts" unique_id=1035789404]
+position = Vector2(1280, 0)
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(0, 262, 0, 206)
+line_color = Color(0.5411765, 0.3529412, 0.22745098, 1)
+width = 6.0
+
+[node name="Post5" type="Node2D" parent="Posts" unique_id=202941069]
+position = Vector2(1600, 0)
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(0, 262, 0, 206)
+line_color = Color(0.5411765, 0.3529412, 0.22745098, 1)
+width = 6.0
+
+[node name="Grass" type="Node2D" parent="." unique_id=1314119323]
+script = ExtResource("3_784l2")
+speed = 520.0
+period = 200.0
+
+[node name="Tuft0" type="Node2D" parent="Grass" unique_id=145659776]
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(-10, 318, -4, 300, 0, 318, 6, 298, 12, 318)
+line_color = Color(0.4862745, 0.56078434, 0.30588236, 1)
+width = 2.5
+
+[node name="Stone0" type="Node2D" parent="Grass" unique_id=2127480707]
+position = Vector2(110, 312)
+script = ExtResource("2_fnte1")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(18, 10)
+fill_color = Color(0.72156864, 0.5803922, 0.4392157, 1)
+width = 2.0
+
+[node name="Tuft1" type="Node2D" parent="Grass" unique_id=913106773]
+position = Vector2(200, 0)
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(-10, 318, -4, 300, 0, 318, 6, 298, 12, 318)
+line_color = Color(0.4862745, 0.56078434, 0.30588236, 1)
+width = 2.5
+
+[node name="Stone1" type="Node2D" parent="Grass" unique_id=1362401186]
+position = Vector2(310, 312)
+script = ExtResource("2_fnte1")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(18, 10)
+fill_color = Color(0.72156864, 0.5803922, 0.4392157, 1)
+width = 2.0
+
+[node name="Tuft2" type="Node2D" parent="Grass" unique_id=657022789]
+position = Vector2(400, 0)
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(-10, 318, -4, 300, 0, 318, 6, 298, 12, 318)
+line_color = Color(0.4862745, 0.56078434, 0.30588236, 1)
+width = 2.5
+
+[node name="Stone2" type="Node2D" parent="Grass" unique_id=1218646633]
+position = Vector2(510, 312)
+script = ExtResource("2_fnte1")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(18, 10)
+fill_color = Color(0.72156864, 0.5803922, 0.4392157, 1)
+width = 2.0
+
+[node name="Tuft3" type="Node2D" parent="Grass" unique_id=275172933]
+position = Vector2(600, 0)
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(-10, 318, -4, 300, 0, 318, 6, 298, 12, 318)
+line_color = Color(0.4862745, 0.56078434, 0.30588236, 1)
+width = 2.5
+
+[node name="Stone3" type="Node2D" parent="Grass" unique_id=1869884174]
+position = Vector2(710, 312)
+script = ExtResource("2_fnte1")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(18, 10)
+fill_color = Color(0.72156864, 0.5803922, 0.4392157, 1)
+width = 2.0
+
+[node name="Tuft4" type="Node2D" parent="Grass" unique_id=1894862770]
+position = Vector2(800, 0)
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(-10, 318, -4, 300, 0, 318, 6, 298, 12, 318)
+line_color = Color(0.4862745, 0.56078434, 0.30588236, 1)
+width = 2.5
+
+[node name="Stone4" type="Node2D" parent="Grass" unique_id=520514074]
+position = Vector2(910, 312)
+script = ExtResource("2_fnte1")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(18, 10)
+fill_color = Color(0.72156864, 0.5803922, 0.4392157, 1)
+width = 2.0
+
+[node name="Tuft5" type="Node2D" parent="Grass" unique_id=1827993888]
+position = Vector2(1000, 0)
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(-10, 318, -4, 300, 0, 318, 6, 298, 12, 318)
+line_color = Color(0.4862745, 0.56078434, 0.30588236, 1)
+width = 2.5
+
+[node name="Stone5" type="Node2D" parent="Grass" unique_id=2040578870]
+position = Vector2(1110, 312)
+script = ExtResource("2_fnte1")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(18, 10)
+fill_color = Color(0.72156864, 0.5803922, 0.4392157, 1)
+width = 2.0
+
+[node name="Tuft6" type="Node2D" parent="Grass" unique_id=1380273760]
+position = Vector2(1200, 0)
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(-10, 318, -4, 300, 0, 318, 6, 298, 12, 318)
+line_color = Color(0.4862745, 0.56078434, 0.30588236, 1)
+width = 2.5
+
+[node name="Stone6" type="Node2D" parent="Grass" unique_id=1808671655]
+position = Vector2(1310, 312)
+script = ExtResource("2_fnte1")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(18, 10)
+fill_color = Color(0.72156864, 0.5803922, 0.4392157, 1)
+width = 2.0
+
+[node name="Tuft7" type="Node2D" parent="Grass" unique_id=1765868467]
+position = Vector2(1400, 0)
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(-10, 318, -4, 300, 0, 318, 6, 298, 12, 318)
+line_color = Color(0.4862745, 0.56078434, 0.30588236, 1)
+width = 2.5
+
+[node name="Stone7" type="Node2D" parent="Grass" unique_id=878763589]
+position = Vector2(1510, 312)
+script = ExtResource("2_fnte1")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(18, 10)
+fill_color = Color(0.72156864, 0.5803922, 0.4392157, 1)
+width = 2.0
+
+[node name="Tuft8" type="Node2D" parent="Grass" unique_id=1876606522]
+position = Vector2(1600, 0)
+script = ExtResource("2_fnte1")
+kind = 0
+points = PackedVector2Array(-10, 318, -4, 300, 0, 318, 6, 298, 12, 318)
+line_color = Color(0.4862745, 0.56078434, 0.30588236, 1)
+width = 2.5
+
+[node name="Stone8" type="Node2D" parent="Grass" unique_id=1042832523]
+position = Vector2(1710, 312)
+script = ExtResource("2_fnte1")
+kind = 1
+points = PackedVector2Array(-40, 0, 40, 0)
+size = Vector2(18, 10)
+fill_color = Color(0.72156864, 0.5803922, 0.4392157, 1)
+width = 2.0
+
+[node name="Runners" type="Node2D" parent="." unique_id=1748443516]
+position = Vector2(0, 320)
+script = ExtResource("3_784l2")
+mode = 4
+speed = 7.0
+amplitude = 6.0
+
+[node name="Cellmate" type="Node2D" parent="Runners" unique_id=1710388342]
+position = Vector2(470, 0)
+script = ExtResource("4_gffud")
+face = 1
+hair = 1
+jumpsuit_color = Color(0.8784314, 0.48235294, 0.22352941, 1)
+
+[node name="Player" type="Node2D" parent="Runners" unique_id=796841639 groups=["player"]]
+position = Vector2(600, 0)
+script = ExtResource("4_gffud")
+face = 1
+hat = true
+hat_shape = 4
+hat_color = Color(0.8784314, 0.48235294, 0.22352941, 1)
+jumpsuit_color = Color(0.8784314, 0.48235294, 0.22352941, 1)

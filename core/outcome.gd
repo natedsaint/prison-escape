@@ -26,6 +26,11 @@ enum Kind { NEXT, FAIL, ENDING }
 ## Unique id, recorded in Progress and checkable with seen('id').
 @export var result_id: StringName
 @export var result_title := ""
+## Optional full-screen looping animation shown behind the result card, like a
+## chapter-ending sequence. Its root should be an EndingScene (1280x720).
+@export var ending_scene: PackedScene
+## Optional music (Sfx.play_music name) that loops while the card is up.
+@export var music: StringName
 
 
 func load_next_beat() -> Beat:

@@ -7,15 +7,15 @@ flowchart LR
     beat_02_open_door["The Open Door"]
     beat_03_corridor["The Corridor"]
     beat_04_yard["The Yard"]
+    result_fail_vent(["FAIL: Laser Show"]):::fail
+    result_fail_window(["FAIL: Third Floor"]):::fail
+    result_fail_laundry(["FAIL: Laundry Day"]):::fail
+    result_fail_warden(["FAIL: The Warden"]):::fail
+    result_ending_allies{{"ENDING: Escape Allies"}}:::ending
+    result_ending_solo{{"ENDING: Solo Escape"}}:::ending
+    result_fail_climb(["FAIL: Stuck"]):::fail
+    result_fail_slam(["FAIL: Brute Force"]):::fail
   end
-  result_fail_vent(["FAIL: Laser Show"]):::fail
-  result_fail_window(["FAIL: Third Floor"]):::fail
-  result_fail_laundry(["FAIL: Laundry Day"]):::fail
-  result_fail_warden(["FAIL: The Warden"]):::fail
-  result_ending_allies{{"ENDING: Escape Allies"}}:::ending
-  result_ending_left_behind{{"ENDING: Left Behind"}}:::ending
-  result_fail_climb(["FAIL: Stuck"]):::fail
-  result_fail_slam(["FAIL: Brute Force"]):::fail
   beat_01_cell -->|"Use the crowbar on the vent"| result_fail_vent
   beat_01_cell -->|"Use the crowbar on the window"| result_fail_window
   beat_01_cell -->|"Use the crowbar on the door"| beat_02_open_door
@@ -25,7 +25,7 @@ flowchart LR
   beat_03_corridor -->|"Door 2 (middle)"| result_fail_warden
   beat_03_corridor -->|"Door 3 (right)"| beat_04_yard
   beat_04_yard -.->|"Take the motorcycle · if flag('cellmate') == 'with'"| result_ending_allies
-  beat_04_yard -->|"Take the motorcycle · otherwise"| result_ending_left_behind
+  beat_04_yard -->|"Take the motorcycle · otherwise"| result_ending_solo
   beat_04_yard -.->|"Climb the fence · if flag('cellmate') == 'with'"| result_ending_allies
   beat_04_yard -->|"Climb the fence · otherwise"| result_fail_climb
   beat_04_yard -.->|"Slam into the fence as hard as you can · if flag('cellmate') == 'with'"| result_fail_slam

@@ -56,13 +56,10 @@ static func to_dot(index: StoryIndex) -> String:
 			var style := ", penwidth=2" if path == index.start_path else ""
 			lines.append("%s%s [shape=box, style=rounded%s, label=%s];"
 					% [indent, _beat_node(beat), style, _dot_str(_beat_label(beat, path == index.start_path))])
+		for entry: StoryIndex.Entry in group.entries:
+			lines.append(indent + _dot_result(entry))
 		if group.chapter:
 			lines.append("  }")
-	for entry in index.entries:
-		var is_fail := entry.kind == Outcome.Kind.FAIL
-		lines.append("  %s [shape=%s, style=filled, fillcolor=\"%s\", label=%s];" % [
-			_result_node(entry.id), "octagon" if is_fail else "doubleoctagon",
-			"#f6c6c2" if is_fail else "#c5ecc9", _dot_str(_result_label(entry))])
 	for edge in _edges(index):
 		lines.append("  %s -> %s [label=%s%s];" % [edge.from, edge.to,
 				_dot_str(edge.label.replace(" · ", "\n")), ", style=dashed" if edge.conditional else ""])
@@ -82,12 +79,12 @@ static func to_mermaid(index: StoryIndex) -> String:
 		for path: String in group.paths:
 			var beat: Beat = index.beats[path]
 			lines.append("%s%s[\"%s\"]" % [indent, _beat_node(beat), _mm(_beat_label(beat, path == index.start_path))])
+		for entry: StoryIndex.Entry in group.entries:
+			var shape := "([\"%s\"])" if entry.kind == Outcome.Kind.FAIL else "{{\"%s\"}}"
+			lines.append("%s%s%s:::%s" % [indent, _result_node(entry.id), shape % _mm(_result_label(entry)),
+					"fail" if entry.kind == Outcome.Kind.FAIL else "ending"])
 		if group.chapter:
 			lines.append("  end")
-	for entry in index.entries:
-		var shape := "([\"%s\"])" if entry.kind == Outcome.Kind.FAIL else "{{\"%s\"}}"
-		lines.append("  %s%s:::%s" % [_result_node(entry.id), shape % _mm(_result_label(entry)),
-				"fail" if entry.kind == Outcome.Kind.FAIL else "ending"])
 	for edge in _edges(index):
 		lines.append("  %s %s|\"%s\"| %s" % [edge.from, "-.->" if edge.conditional else "-->",
 				_mm(edge.label), edge.to])
@@ -144,22 +141,35 @@ static func _edges(index: StoryIndex) -> Array[Edge]:
 	return out
 
 
-## Beats grouped by chapter, in story order; chapterless beats come last.
+## Beats and the fails/endings that happen in them, grouped by chapter in story
+## order (so each chapter's box surrounds everything in it). Anything without a
+## chapter comes last, ungrouped.
 static func _chapter_groups(index: StoryIndex) -> Array[Dictionary]:
 	var groups: Array[Dictionary] = []
 	for chapter in index.chapters:
-		groups.append({"chapter": chapter, "paths": []})
-	var loose := {"chapter": null, "paths": []}
+		groups.append({"chapter": chapter, "paths": [], "entries": []})
+	var loose := {"chapter": null, "paths": [], "entries": []}
 	for path in index.beat_paths:
-		var chapter := index.chapter_of(path)
-		var target := loose
-		for g in groups:
-			if g.chapter == chapter:
-				target = g
-		target.paths.append(path)
-	if not loose.paths.is_empty():
+		_group_for(groups, loose, index.chapter_of(path)).paths.append(path)
+	for entry in index.entries:
+		_group_for(groups, loose, entry.chapter).entries.append(entry)
+	if not loose.paths.is_empty() or not loose.entries.is_empty():
 		groups.append(loose)
 	return groups
+
+
+static func _group_for(groups: Array[Dictionary], loose: Dictionary, chapter: Chapter) -> Dictionary:
+	for g in groups:
+		if g.chapter == chapter:
+			return g
+	return loose
+
+
+static func _dot_result(entry: StoryIndex.Entry) -> String:
+	var is_fail := entry.kind == Outcome.Kind.FAIL
+	return "%s [shape=%s, style=filled, fillcolor=\"%s\", label=%s];" % [
+		_result_node(entry.id), "octagon" if is_fail else "doubleoctagon",
+		"#f6c6c2" if is_fail else "#c5ecc9", _dot_str(_result_label(entry))]
 
 
 ## [from result node, to beat node] for every ending that continues on.
@@ -214,7 +224,10 @@ static func _html(mermaid: String) -> String:
 <style>
   body { font-family: system-ui, sans-serif; margin: 24px; background: #fafafa; color: #222; }
   p { color: #555; }
-  .mermaid { background: #fff; padding: 16px; border: 1px solid #ddd; border-radius: 8px; overflow: auto; }
+  /* The panel grows to the diagram's full width and the page scrolls, so the
+     panel, chapter boxes and diagram all move together. */
+  .mermaid { display: inline-block; min-width: 100%%; box-sizing: border-box; margin: 0;
+             background: #fff; padding: 16px; border: 1px solid #ddd; border-radius: 8px; }
 </style>
 </head>
 <body>

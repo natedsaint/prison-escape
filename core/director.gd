@@ -28,6 +28,7 @@ const MENU_SCENE := "res://ui/title_screen.tscn"
 @onready var _result: ResultScreen = %ResultScreen
 @onready var _debug: DebugPanel = %DebugPanel
 @onready var _rewind: RewindMenu = %RewindMenu
+@onready var _ending_layer: Control = %EndingLayer
 @onready var _home: Button = %HomeButton
 @onready var _chapter_card: Control = %ChapterCard
 @onready var _chapter_number: Label = %ChapterNumber
@@ -55,6 +56,8 @@ func _ready() -> void:
 	_result.menu_pressed.connect(go_to_menu)
 	_home.pressed.connect(go_to_menu)
 	_chapter_card.hide()
+	_ending_layer.hide()
+	_ending_layer.resized.connect(_center_ending)
 	_chapter_card.gui_input.connect(func(e: InputEvent) -> void:
 		if e is InputEventMouseButton and e.pressed:
 			_hide_chapter_card())
@@ -130,6 +133,7 @@ func restart_chapter() -> void:
 
 
 func go_to_menu() -> void:
+	Sfx.stop_music()
 	Transition.change_scene(MENU_SCENE)
 
 
@@ -155,6 +159,8 @@ func go_to(beat: Beat) -> void:
 		if visit != _visit:
 			return
 	_result.hide()
+	_clear_ending()
+	_prepare_music(beat)
 	if not same:
 		_swap_scene(beat)
 	_apply_stage_flags()
@@ -259,7 +265,49 @@ func _on_choice_picked(choice: Choice) -> void:
 					else _count_text("Endings", outcome.kind, Progress.endings_seen)
 			if is_fail:
 				Fx.shake(_stage_frame, 14.0, 0.35)
-			_result.show_result(outcome, is_new, count, _continue_label(outcome))
+			var over_scene := outcome.ending_scene != null
+			if over_scene:
+				await Transition.cover()
+				if visit != _visit:
+					return
+				_show_ending(outcome)
+			_result.show_result(outcome, is_new, count, _continue_label(outcome), over_scene)
+			if over_scene:
+				Transition.reveal()
+
+
+## Fills the screen with the outcome's ending sequence and starts its music.
+func _show_ending(outcome: Outcome) -> void:
+	_clear_ending()
+	var scene := outcome.ending_scene.instantiate() as Node2D
+	_ending_layer.add_child(scene)
+	_center_ending()
+	_ending_layer.show()
+	if outcome.music != &"":
+		Sfx.play_music(outcome.music)
+
+
+func _clear_ending() -> void:
+	for child in _ending_layer.get_children():
+		_ending_layer.remove_child(child)
+		child.queue_free()
+	if _ending_layer.visible:
+		_ending_layer.hide()
+		Sfx.stop_music()
+
+
+## Keeps the 1280-wide ending scene centered when the window is wider.
+func _center_ending() -> void:
+	for child in _ending_layer.get_children():
+		(child as Node2D).position.x = (_ending_layer.size.x - EndingScene.SIZE.x) / 2.0
+
+
+## Builds the music for this beat's endings ahead of time, off the main thread.
+func _prepare_music(beat: Beat) -> void:
+	for choice in beat.choices:
+		for outcome in (choice.outcomes if choice else []):
+			if outcome and outcome.music != &"":
+				Sfx.prepare_music(outcome.music)
 
 
 ## "Continue to Chapter 2" for an ending that leads on; "" otherwise.

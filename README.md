@@ -20,7 +20,7 @@ chapter's `start_beat`.
 | `FlagLogic` | The rules for conditions and effects. The game and the run simulator both use it, so they can't disagree. |
 | `GameState` autoload | Flags for this run. Outcome `effects` write them; `condition` strings read them. Also keeps the chapter's history (for Retry and Go back) and autosaves the run to `user://run.json`. |
 | `Progress` autoload | Fails and endings found across all runs, plus the flags carried into each later chapter (for the chapter menu). Saved to `user://progress.json`. |
-| `Sfx` autoload | Sound effects, synthesized in code (no audio files needed). Mute is saved to `user://settings.cfg`. |
+| `Sfx` autoload | Sound effects and looping music, synthesized in code (no audio files needed). Mute is saved to `user://settings.cfg`. |
 | `Transition` autoload | The ink iris wipe between beats and screens. |
 | `Appearance` autoload | The player's look (hat shape and color), saved to `user://settings.cfg`. |
 | `Fx` | Pacing (text speed, wipe and pop timings) and `Fx.instant`, which skips all of it (tests, headless). |
@@ -149,6 +149,30 @@ times a second). Everything is drawn in code, so no image files are needed yet.
   `res://audio/sfx/` (`.ogg`, `.wav` or `.mp3`). The names are:
   `click hover pop whoosh fail ending new poof thud zap meow boing splash crash`.
 
+### Ending sequences
+An outcome can set `ending_scene` (and `music`) in its Fail / Ending group,
+like Henry Stickmin's chapter endings.
+- **How it plays:** the outcome's animation plays, then the screen wipes to
+  that scene, a full-screen looping animation with an `EndingScene` root
+  (1280x720). The result card sits in the lower half over it, without dimming.
+  Keep the action in roughly the top 350px.
+- **Motion nodes** make backgrounds move without any animation keys:
+  - `SCROLL` slides layers past and wraps them (roads, fence posts, hills).
+  - `SPIN` turns things (wheel spokes).
+  - `BOB` and `SWAY` add gentle movement.
+  - `STRIDE` makes the StickFigures inside it run in place.
+- **Music:** `music` names a song for `Sfx.play_music()`. It loops until you go
+  back, retry or leave. Songs are synthesized (`_song_*` in `autoload/sfx.gd`)
+  and built on a background thread when you enter a beat that can end with
+  them. To replace one, drop `res://audio/music/<name>.ogg` (or `.wav`) in.
+- **Chapter 1's sequences** all play `escape_allies`, a bright driving tune in C major:
+  - **Escape Allies by motorcycle** (`content/ch1/endings/escape_allies.tscn`):
+    you and your cellmate riding into the sunset.
+  - **Escape Allies over the fence** (`running_away.tscn`): the two of you
+    running away across the fields (`Motion` STRIDE makes figures run in place
+    while the layers scroll).
+  - **Solo Escape** (`solo_escape.tscn`): the same sunset ride, just you.
+
 ## Story tools
 | Tool | What it does |
 |---|---|
@@ -212,7 +236,7 @@ cause it and a way to get there.
       disbelief.
   - **Two endings, by who you escaped with:**
     - **Escape Allies**: you got out with your cellmate (motorcycle or over the wire).
-    - **Left Behind**: you got out alone (motorcycle).
+    - **Solo Escape**: you got out alone (motorcycle).
   - Both endings are final for now. They'll lead into chapter 2 once it exists
     (give each one a `next_beat`), carrying the `cellmate` flag.
 - **Demo** (`content/demo/beats/`): the 3-beat jailbreak. The engine tests use it,
